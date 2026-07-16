@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATW — SIFIDE II 2025</title>
+<style>
+:root {
+  --teal:#32757E; --dark:#24272F; --slate:#7A8C8E;
+  --offwhite:#F2F2F2; --gold:#D2B332; --coral:#E97368;
+  --ok:#2E7D5E; --ok-bg:#EAF3EE; --nok:#C0392B; --nok-bg:#FAECEB;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Tahoma,Arial,sans-serif;background:#EBEBEB;color:var(--dark);font-size:13px;}
+
+/* ── BANNER API KEY ── */
+.api-banner{display:none;background:#FFF9E6;border:1px solid #EDE0A0;border-radius:4px;padding:14px 20px;margin-bottom:20px;align-items:center;gap:16px;flex-wrap:wrap;}
+.api-banner.open{display:flex;}
+.api-banner p{font-size:12px;color:#7A6800;flex:1;line-height:1.5;}
+.api-banner input{border:1px solid #CCC;border-radius:3px;padding:7px 10px;font-family:Tahoma,Arial,sans-serif;font-size:12px;color:var(--dark);background:#fff;width:280px;}
+.api-banner input:focus{outline:none;border-color:var(--teal);}
+.btn-api-save{background:var(--teal);color:#fff;border:none;padding:7px 16px;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;cursor:pointer;border-radius:3px;white-space:nowrap;}
+.btn-api-save:hover{background:#276068;}
+.btn-api-dismiss{background:none;border:none;color:var(--slate);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;}
+
+/* ── HEADER ── */
+.header{background:var(--teal);position:sticky;top:0;z-index:100;}
+.header-bar{padding:0 28px;height:60px;display:flex;align-items:center;gap:14px;}
+.header img{height:26px;display:block;flex-shrink:0;}
+.header-nav{display:flex;align-items:center;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.header-nav::-webkit-scrollbar{display:none;}
+.nav-tab{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border:none;padding:8px 14px;font-family:Tahoma,Arial,sans-serif;font-size:12px;cursor:pointer;border-radius:3px;transition:all .15s;flex-shrink:0;white-space:nowrap;}
+.nav-tab:hover{background:rgba(255,255,255,0.2);color:#fff;}
+.nav-tab.active{background:rgba(255,255,255,0.25);color:#fff;font-weight:bold;}
+.proj-tabs-wrap{display:flex;align-items:center;gap:2px;flex-shrink:0;}
+.proj-tab{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.72);border:none;padding:5px 12px;font-family:Tahoma,Arial,sans-serif;cursor:pointer;border-radius:3px;transition:all .15s;display:flex;flex-direction:column;align-items:flex-start;flex-shrink:0;line-height:1.3;text-align:left;}
+.proj-tab:hover{background:rgba(255,255,255,0.18);color:#fff;}
+.proj-tab.active{background:rgba(255,255,255,0.25);color:#fff;}
+.proj-tab .tab-line1{font-size:9px;opacity:0.72;font-weight:normal;text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;}
+.proj-tab .tab-line2{font-size:11px;font-weight:bold;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.proj-tab .tab-close{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:12px;padding:0;line-height:1;transition:color .15s;}
+.proj-tab .tab-close:hover{color:#fff;}
+.btn-add-proj{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:#fff;width:26px;height:26px;border-radius:3px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0;}
+.btn-add-proj:hover{background:rgba(255,255,255,0.25);}
+.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.header-tag{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.05em;text-transform:uppercase;}
+.btn-hdr{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 12px;font-family:Tahoma,Arial,sans-serif;font-size:11px;cursor:pointer;border-radius:3px;transition:background .2s;white-space:nowrap;}
+.btn-hdr:hover{background:rgba(255,255,255,.28);}
+.scroll-arrow{background:rgba(255,255,255,0.15);border:none;color:#fff;width:24px;height:36px;cursor:pointer;font-size:14px;display:none;align-items:center;justify-content:center;flex-shrink:0;border-radius:3px;transition:background .15s;}
+.scroll-arrow:hover{background:rgba(255,255,255,0.3);}
+.scroll-arrow.visible{display:flex;}
+
+/* ── PÁGINAS ── */
+.page{display:none;}.page.active{display:block;}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px;}
+
+/* ── CARDS GERAIS ── */
+.id-card{background:#fff;border:1px solid #DDD;border-radius:4px;padding:22px 28px;margin-bottom:22px;display:flex;gap:20px;flex-wrap:wrap;}
+.id-card .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px;}
+.id-card label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);}
+.id-card input,.id-card select{border:1px solid #DDD;border-radius:3px;padding:7px 10px;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:var(--dark);background:var(--offwhite);}
+.id-card input:focus,.id-card select:focus{outline:none;border-color:var(--teal);background:#fff;}
+
+.progress-card{background:#fff;border:1px solid #DDD;border-radius:4px;padding:16px 28px;margin-bottom:22px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.progress-bar-wrap{flex:1;min-width:200px;}
+.prog-title{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:6px;}
+.prog-bar{height:6px;background:var(--offwhite);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .4s;}
+.prog-pct{font-size:11px;color:var(--slate);margin-top:5px;}
+.prog-stats{display:flex;gap:24px;}
+.stat{text-align:center;}
+.stat-n{font-size:20px;font-weight:bold;color:var(--teal);}
+.stat-n.ok{color:var(--ok);}
+.stat-n.nok{color:var(--coral);}
+.stat-l{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-top:2px;}
+
+.sec-header{background:var(--teal);color:#fff;padding:10px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-radius:4px 4px 0 0;margin-top:22px;}
+.sec-body{background:#fff;border:1px solid #DDD;border-top:none;border-radius:0 0 4px 4px;padding:22px 28px;display:flex;flex-direction:column;gap:18px;}
+
+/* ── CHECKLIST ── */
+.cl-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DDD;border-top:none;border-radius:0 0 4px 4px;}
+.cl-table thead th{background:var(--teal);color:#fff;padding:9px 14px;font-size:10px;text-transform:uppercase;letter-spacing:.07em;text-align:left;font-weight:bold;}
+.cl-table thead th.center{text-align:center;}
+.cl-table tbody tr{border-bottom:1px solid #EBEBEB;transition:background .15s;}
+.cl-table tbody tr:last-child{border-bottom:none;}
+.cl-table tbody tr:hover{background:#FAFAFA;}
+.cl-table tbody tr.row-ok{background:#F7FCFA;}
+.cl-table td{padding:11px 14px;vertical-align:top;}
+.col-num{width:34px;text-align:center;font-size:12px;color:var(--slate);}
+.col-desc .item-title{font-size:13px;font-weight:bold;line-height:1.4;}
+.col-desc .item-note{font-size:11px;color:var(--slate);margin-top:3px;line-height:1.45;}
+.col-pri{width:78px;text-align:center;}
+.badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:bold;}
+.badge-h{background:#FFF0EE;color:var(--coral);border:1px solid #F5C8C4;}
+.badge-m{background:#FFF9E6;color:#9A7800;border:1px solid #EDE0A0;}
+.badge-l{background:var(--offwhite);color:var(--slate);border:1px solid #DDD;}
+.col-upload{width:190px;}
+.upload-zone{border:1.5px dashed #CCC;border-radius:3px;padding:7px 10px;text-align:center;cursor:pointer;background:var(--offwhite);transition:border-color .2s,background .2s;}
+.upload-zone:hover{border-color:var(--teal);background:#EEF6F7;}
+.upload-zone.has-file{border-color:var(--teal);border-style:solid;background:#EEF6F7;}
+.upload-zone input{display:none;}
+.upload-label{font-size:11px;color:var(--slate);}
+.upload-zone.has-file .upload-label{color:var(--teal);font-weight:bold;}
+.file-chips{list-style:none;margin-top:5px;display:flex;flex-wrap:wrap;gap:3px;}
+.file-chips li{font-size:10px;color:var(--teal);background:#D9EFF2;border-radius:2px;padding:2px 6px;display:flex;align-items:center;gap:3px;}
+.file-chips li button{background:none;border:none;color:var(--slate);cursor:pointer;font-size:12px;line-height:1;}
+.file-chips li button:hover{color:var(--coral);}
+.col-obs{width:170px;}
+.obs-input{width:100%;border:1px solid #DDD;border-radius:2px;padding:4px 7px;font-family:Tahoma,Arial,sans-serif;font-size:11px;color:var(--dark);resize:none;min-height:44px;background:#FAFAFA;transition:border-color .2s;}
+.obs-input:focus{outline:none;border-color:var(--teal);background:#fff;}
+.col-status{width:120px;text-align:center;}
+.client-check{display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:4px;}
+.client-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--teal);cursor:pointer;}
+.client-check-label{font-size:11px;color:var(--slate);}
+.col-atw{width:150px;}
+.btn-template{display:block;width:100%;margin-top:5px;padding:4px 0;font-family:Tahoma,Arial,sans-serif;font-size:11px;color:var(--teal);background:#EEF6F7;border:1px solid #B2D8D8;border-radius:3px;cursor:pointer;transition:background .15s;text-align:center;}
+.btn-template:hover{background:#D9EFF2;}
+font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;border-radius:3px;cursor:pointer;border:1.5px solid #B2D8C8;transition:all .15s;background:var(--ok-bg);color:var(--ok);}
+.btn-val:hover{background:#d4eee5;}
+.btn-val.active{background:var(--ok);color:#fff;border-color:var(--ok);}
+.atw-note{width:100%;border:1px solid #DDD;border-radius:2px;padding:4px 7px;font-family:Tahoma,Arial,sans-serif;font-size:11px;color:var(--dark);resize:none;min-height:34px;background:#FAFAFA;margin-top:5px;transition:border-color .2s;}
+.atw-note:focus{outline:none;border-color:var(--teal);background:#fff;}
+
+/* ── FICHA CAMPOS ── */
+.field-group{display:flex;flex-direction:column;gap:5px;}
+.field-group label{font-size:11px;font-weight:bold;color:var(--dark);display:flex;align-items:center;justify-content:space-between;}
+.field-group label .cc{font-weight:normal;color:var(--slate);font-size:10px;}
+.field-hint{font-size:11px;color:var(--slate);font-style:italic;line-height:1.5;}
+.field-group textarea{border:1px solid #DDD;border-radius:3px;padding:9px 12px;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:var(--dark);resize:vertical;min-height:90px;background:#FAFAFA;line-height:1.6;transition:border-color .2s;}
+.field-group textarea:focus{outline:none;border-color:var(--teal);background:#fff;}
+.field-group textarea.near{border-color:var(--gold);}
+.field-group textarea.full{border-color:var(--coral);}
+.field-group input[type=text],.field-group input[type=date]{border:1px solid #DDD;border-radius:3px;padding:8px 12px;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:var(--dark);background:#FAFAFA;transition:border-color .2s;}
+.field-group input:focus{outline:none;border-color:var(--teal);background:#fff;}
+.field-row{display:flex;gap:18px;flex-wrap:wrap;}
+.field-row .field-group{flex:1;min-width:180px;}
+.divider{border:none;border-top:1px solid #EEE;}
+
+/* ── UPLOAD FICHA ── */
+.fupload-zone{border:1.5px dashed #CCC;border-radius:3px;padding:12px 16px;cursor:pointer;background:var(--offwhite);text-align:center;transition:border-color .2s,background .2s;}
+.fupload-zone:hover{border-color:var(--teal);background:#EEF6F7;}
+.fupload-zone.has-file{border-color:var(--teal);border-style:solid;background:#EEF6F7;}
+.fupload-zone input{display:none;}
+
+/* ── SUBMIT ── */
+.submit-bar{margin-top:28px;display:flex;align-items:center;justify-content:flex-end;}
+.btn-submit{background:var(--teal);color:#fff;border:none;padding:12px 32px;font-family:Tahoma,Arial,sans-serif;font-size:13px;font-weight:bold;cursor:pointer;border-radius:3px;transition:background .2s;letter-spacing:.03em;}
+.btn-submit:hover{background:#276068;}
+.btn-submit:disabled{background:#AAA;cursor:not-allowed;}
+
+/* ── OUTPUT OVERLAY ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;overflow-y:auto;padding:36px 20px;}
+.overlay.open{display:block;}
+.out-box{background:#fff;max-width:860px;margin:0 auto;border-radius:6px;overflow:hidden;}
+.out-hdr{background:var(--teal);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;}
+.out-hdr h2{font-size:14px;}
+.out-hdr span{font-size:11px;opacity:.8;}
+.btn-close{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:6px 14px;font-family:Tahoma,Arial,sans-serif;font-size:12px;cursor:pointer;border-radius:3px;}
+.out-body{padding:28px;}
+.out-body h3{font-size:12px;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #EEE;padding-bottom:7px;margin:22px 0 10px;}
+.out-body h3:first-of-type{margin-top:0;}
+.out-body p{font-size:13px;color:var(--dark);line-height:1.75;white-space:pre-wrap;background:#FAFAFA;border:1px solid #EEE;border-radius:3px;padding:12px 14px;min-height:54px;}
+.out-body p.loading{color:var(--slate);font-style:italic;animation:pulse 1.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.out-body .meta{font-size:11px;color:var(--slate);margin-bottom:18px;}
+.btn-copy{background:var(--offwhite);border:1px solid #CCC;color:var(--dark);padding:8px 18px;font-family:Tahoma,Arial,sans-serif;font-size:12px;cursor:pointer;border-radius:3px;margin-top:18px;}
+
+/* ── FOOTER ── */
+.footer{margin-top:36px;padding:18px 28px;background:var(--teal);border-radius:4px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-text{font-size:13px;font-weight:bold;color:#fff;}
+.footer-info{font-size:11px;color:rgba(255,255,255,.75);margin-top:3px;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--dark);color:#fff;padding:11px 20px;border-radius:4px;font-size:13px;border-left:4px solid var(--teal);opacity:0;transition:opacity .3s;z-index:999;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* ── PROJ TABS ── */
+.proj-tabs-bar{display:flex;align-items:center;gap:3px;margin-bottom:0;flex-wrap:wrap;}
+.proj-tab{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border:none;padding:6px 14px 4px;font-family:Tahoma,Arial,sans-serif;font-size:12px;cursor:pointer;border-radius:3px 3px 0 0;transition:all .15s;display:flex;flex-direction:column;align-items:flex-start;min-width:80px;max-width:160px;}
+.proj-tab:hover{background:rgba(255,255,255,0.2);color:#fff;}
+.proj-tab.active{background:rgba(255,255,255,0.25);color:#fff;}
+.proj-tab .tab-name{font-weight:bold;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;}
+.proj-tab .tab-acron{font-size:10px;font-style:italic;color:rgba(255,255,255,0.7);white-space:nowrap;}
+.proj-tab .tab-close{margin-left:4px;background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:13px;padding:0 2px;line-height:1;vertical-align:middle;}
+.proj-tab .tab-close:hover{color:#fff;}
+.btn-add-proj{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:#fff;width:28px;height:28px;border-radius:3px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0;}
+.btn-add-proj:hover{background:rgba(255,255,255,0.25);}
+
+/* ── FOLHA DE ROSTO ── */
+.fr-wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px;}
+.fr-section{margin-bottom:28px;}
+.fr-section-title{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);font-weight:bold;border-bottom:2px solid var(--teal);padding-bottom:6px;margin-bottom:16px;}
+.fr-grid{display:flex;gap:14px;flex-wrap:wrap;}
+.fr-card{background:#fff;border:1px solid #DDD;border-radius:4px;padding:16px 20px;flex:1;min-width:200px;}
+.fr-card-title{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);margin-bottom:12px;font-weight:bold;}
+.fr-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.fr-field:last-child{margin-bottom:0;}
+.fr-field label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);}
+.fr-field input{border:1px solid #DDD;border-radius:3px;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:12px;color:var(--dark);background:#FAFAFA;transition:border-color .2s;width:100%;}
+.fr-field input:focus{outline:none;border-color:var(--teal);background:#fff;}
+.fr-badge{font-size:9px;color:var(--teal);font-style:italic;margin-top:2px;opacity:.8;}
+.fr-nota{font-size:10px;color:var(--slate);font-style:italic;margin-top:4px;}
+/* Proj cards */
+.fr-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.fr-proj-card{background:#fff;border:1px solid #DDD;border-radius:4px;padding:16px 18px;position:relative;}
+.fr-proj-card-name{font-size:13px;font-weight:bold;color:var(--dark);margin-bottom:12px;padding-right:22px;}
+.fr-proj-dot{width:10px;height:10px;border-radius:50%;position:absolute;top:16px;right:16px;}
+.fr-proj-field{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
+.fr-proj-field label{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);}
+.fr-proj-field input{border:1px solid #DDD;border-radius:3px;padding:5px 8px;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;color:var(--dark);background:#FAFAFA;width:100%;}
+.fr-proj-field input:focus{outline:none;border-color:var(--teal);background:#fff;}
+.fr-proj-status-wrap{margin-top:10px;}
+.fr-proj-status-sel{width:100%;border:1px solid #DDD;border-radius:3px;padding:5px 8px;font-family:Tahoma,Arial,sans-serif;font-size:11px;color:var(--dark);background:#fff;cursor:pointer;}
+.fr-proj-status-label{display:inline-block;margin-top:6px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em;}
+.fr-sl-execucao{color:#2E7D5E;} .fr-sl-aguardar{color:#9A7800;} .fr-sl-encerrado{color:var(--slate);} .fr-sl-acompanhamento{color:var(--teal);}
+/* Estatísticas */
+.fr-stat-grid{display:flex;gap:14px;flex-wrap:wrap;}
+.fr-stat-block{background:#fff;border:1px solid #DDD;border-radius:4px;padding:16px 20px;flex:1;min-width:200px;}
+.fr-stat-block-title{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);font-weight:bold;}
+.fr-stat-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F0F0F0;gap:10px;}
+.fr-stat-row:last-child{border-bottom:none;}
+.fr-stat-row label{font-size:12px;color:var(--slate);flex:1;}
+.fr-stat-row input{border:none;border-bottom:1px solid #DDD;width:130px;text-align:right;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;color:var(--dark);background:none;outline:none;padding:2px 4px;}
+.fr-stat-row input:focus{border-bottom-color:var(--teal);}
+.fr-stat-block-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:12px;}
+.fr-stat-total-wrap{display:flex;align-items:baseline;gap:6px;flex-shrink:0;}
+.fr-stat-total-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);}
+.fr-stat-total{font-size:12px;font-weight:bold;color:var(--teal);}
+.fr-stat-proj-num{display:inline-block;margin-left:4px;}
+.fr-stat-proj-num input{border:none;border-bottom:1px dashed #CCC;width:60px;font-family:Tahoma,Arial,sans-serif;font-size:10px;color:var(--slate);background:none;outline:none;padding:1px 2px;vertical-align:baseline;}
+.fr-stat-proj-num input:focus{border-bottom-color:var(--teal);}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-bar">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8yIiB2aWV3Qm94PSIwIDAgODYwLjcgNDA1LjYiPjxkZWZzPjxzdHlsZT4gICAgICAuc3QwIHsgICAgICAgIGZpbGw6ICNmZmZmZmY7ICAgICAgfSAgICA8L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjMyNy40IDI1MC40IDMyNy40IDk2LjMgMTczLjIgMjUwLjQgMzI3LjQgMjUwLjQiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijc1MS4zIDk2LjMgNjM1LjYgOTYuMyA1OTcuMiA5Ni4zIDQ4MS41IDk2LjMgNDgxLjUgMjUwLjQgNTk3LjIgMTM0LjcgNTk3LjIgMjUwLjQgNzUxLjMgOTYuMyI+PC9wb2x5Z29uPjxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMzQ2LjYgMCAzMDguMSAzOC41IDM4NS4yIDM4LjYgMzg1LjIgMjUxLjIgNDIzLjggMjUxLjIgNDIzLjggMzguNyA1MDAuNyAzOC43IDQ2Mi4yIC4yIDM0Ni42IDAiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjQyMy43IDMwOC4zIDExNS42IDMwOC4zIDc3LjEgMzQ2LjcgMzg1LjMgMzQ2LjkgNDIzLjcgMzA4LjMiPjwvcG9seWdvbj48cG9seWxpbmUgY2xhc3M9InN0MCIgcG9pbnRzPSIwIDM0Ni42IDM4LjUgMzQ2LjYgNzcgMzA4LjEgMzguNSAzMDguMSI+PC9wb2x5bGluZT48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjUwMC44IC4yIDUzOS4yIDM4LjYgNzMyIDM4LjYgNzcwLjQgLjIgNTAwLjggLjIiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijg0Ny41IC4yIDgwOSAuMiA3NzAuNCAzOC43IDgwOS4xIDM4LjYgODQ3LjUgLjIiPjwvcG9seWdvbj48L2c+PGc+PHBhdGggY2xhc3M9InN0MCIgZD0iTTQ4OS4yLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk00NzkuOCwzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTUyMC4xLDMzNy40aDEzLjNsLTEuNyw5LjVoLTIzLjFsNi44LTM4LjVoOS44bC01LjEsMjloMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTUyLjgsMzM3LjRoMTMuM2wtMS43LDkuNWgtMjMuMWw2LjgtMzguNWg5LjhsLTUuMSwyOWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MjUuOCwzMDguNGwtMS43LDkuNWgtOS41bC01LjEsMjloLTkuOGw1LjEtMjloLTkuNWwxLjctOS41aDI4LjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTY1Ni4xLDMwOC40aDkuOGwtNi43LDM4LjVoLTkuOGwyLjYtMTQuOGgtMTAuOGwtMi42LDE0LjhoLTkuOGw2LjgtMzguNWg5LjhsLTIuNSwxNC4zaDEwLjhsMi41LTE0LjNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTcwMC45LDMxNy41aC0xNC42bC0xLDUuNGgxMy4zbC0xLjcsOWgtMTMuMmwtMSw1LjdoMTQuOWwtMS42LDkuMmgtMjQuOGw2LjgtMzguNWgyNC41bC0xLjcsOS4yaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTczMi44LDM0Ni45bC0zLjQtMzguNWgxMGwxLjksMjQuMywxMS4xLTI0LjNoNy45bDIuNiwyNC4zLDEwLjQtMjQuM2gxMC44bC0xNy41LDM4LjVoLTEwLjRsLTIuNC0yMS44LTEwLDIxLjhoLTEwLjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTgwOC4xLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk03OTguNywzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg2MC43LDMwOC40bC0xNi4zLDIxLjgtMywxNi43aC05LjhsMy0xNi44LTguNi0yMS43aDEwLjVsNC4yLDEyLjQsOC40LTEyLjRoMTEuN1oiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDgzLjcsNDA1LjZjLTUuNSwwLTkuOC0xLjktMTIuNy01LjdzLTQtOC40LTMtMTMuN2MuOS01LjMsMy40LTkuNiw3LjUtMTMuMXM4LjctNS4yLDEzLjktNS4yLDYuNi44LDkuMSwyLjRjMi41LDEuNiw0LjUsMy44LDUuNyw2LjVsLTQuMywyLjNjLTItNC40LTUuNi02LjUtMTAuOC02LjVzLTcuNywxLjQtMTAuOCw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNC4xLDAsNy41LDIuMiwxMC4xczUuMiw0LDkuMyw0LDUuMS0uNiw3LjMtMS44LDQuMS0yLjgsNS41LTQuOWw0LDIuNWMtMiwyLjctNC41LDQuOS03LjUsNi41cy02LjMsMi40LTkuNywyLjRoMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTI5LjYsNDA1LjZjLTUuMiwwLTkuNC0xLjktMTIuNS01LjgtMy4xLTMuOS00LjEtOC40LTMuMi0xMy42LjktNS4zLDMuNC05LjYsNy41LTEzLjEsNC4xLTMuNSw4LjktNS4yLDE0LjMtNS4yczkuNCwyLDEyLjUsNS45YzMuMSwzLjksNC4yLDguNSwzLjMsMTMuOC0uOSw1LjMtMy41LDkuNi03LjYsMTNzLTguOSw1LjEtMTQuNCw1LjFaTTUzMC4zLDQwMC45YzQuMSwwLDcuNy0xLjMsMTAuOC00czUtNiw1LjctMTBjLjctNCwwLTcuNC0yLjMtMTAuMnMtNS40LTQuMi05LjQtNC4yLTcuNiwxLjQtMTAuNyw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNCwwLDcuMywyLjIsMTAuMSwyLjIsMi43LDUuMyw0LjEsOS4zLDQuMWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NjIuMiw0MDVsNi40LTM2LjRoMy41bDE0LjMsMjcuNSw0LjgtMjcuNWg0LjhsLTYuNCwzNi40aC0zLjdsLTE0LjEtMjcuMy00LjgsMjcuM2gtNC44WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MTcsNDA1LjZjLTMuNSwwLTYuMy0uOC04LjUtMi40LTIuMi0xLjYtMy43LTMuOC00LjQtNi42bDQuMy0yLjJjLjksNC4zLDMuOSw2LjUsOC45LDYuNXM0LjMtLjUsNS44LTEuNGMxLjUtMSwyLjQtMi4yLDIuOC0zLjkuMi0xLC4yLTEuOC0uMS0yLjZzLS45LTEuNC0xLjctMmMtLjktLjYtMS43LTEtMi41LTEuMy0uOC0uMy0xLjgtLjctMy4yLTEuMi0xLjUtLjUtMi44LTEtMy45LTEuNnMtMi4xLTEuMi0zLjItMi4xYy0xLjEtLjktMS44LTItMi4yLTMuM3MtLjQtMi44LS4xLTQuNWMuNi0zLDIuMS01LjMsNC41LTYuOSwyLjQtMS42LDUuMS0yLjQsOC4xLTIuNHM1LjUuNyw3LjQsMi4yYzIsMS41LDMuMywzLjQsNC4yLDUuN2wtNC4zLDIuMmMtMS4zLTMuNi0zLjktNS40LTcuNy01LjRzLTMuNC41LTQuOCwxLjNjLTEuNC45LTIuMywyLjEtMi42LDMuNy0uMi44LS4yLDEuNSwwLDIuMi4yLjYuNSwxLjIuOSwxLjYuNC41LDEsLjksMS43LDEuMy44LjQsMS41LjgsMi4xLDFzMS41LjYsMi42LDFjMS4yLjUsMi4yLjksMi45LDEuMXMxLjcuOCwyLjgsMS40YzEuMS43LDIsMS40LDIuNSwyLjFzMSwxLjcsMS4zLDIuOS4zLDIuNSwwLDMuOWMtLjYsMy0yLjEsNS40LTQuNiw3LTIuNSwxLjYtNS41LDIuNC05LDIuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NTYuNSw0MDUuNmMtNC4yLDAtNy40LTEuMi05LjYtMy42LTIuMi0yLjQtMy01LjUtMi40LTkuM2w0LjItMjQuMmg0LjhsLTQuMiwyNGMtLjUsMi41LDAsNC42LDEuMiw2LjFzMy4zLDIuMyw2LjEsMi4zLDUuMi0uOCw3LTIuM2MxLjgtMS41LDIuOS0zLjYsMy40LTYuMWw0LjItMjRoNC44bC00LjIsMjQuMmMtLjcsNC4xLTIuNSw3LjItNS4zLDkuNXMtNi4xLDMuNC0xMC4xLDMuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02OTAuMyw0MDAuNGgxNS44bC0uOCw0LjZoLTIwLjVsNi40LTM2LjRoNC44bC01LjYsMzEuOFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzQzLjksMzY4LjZsLS44LDQuNmgtMTAuOGwtNS42LDMxLjhoLTQuOGw1LjYtMzEuOGgtMTAuN2wuOC00LjZoMjYuMywwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTYuNSwzNjguNmg0LjhsLTYuNCwzNi40aC00LjhsNi40LTM2LjRaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MC41LDQwNWw2LjQtMzYuNGgzLjVsMTQuMywyNy41LDQuOC0yNy41aDQuOGwtNi40LDM2LjRoLTMuN2wtMTQuMS0yNy4zLTQuOCwyNy4zaC00LjhaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg1MS45LDM4Ni45bC0uNCwyLjFjLS44LDQuOC0zLjEsOC44LTYuOCwxMS45LTMuNywzLjEtOC4yLDQuNy0xMy41LDQuN3MtMTAuMS0xLjktMTMuMi01LjhjLTMuMS0zLjgtNC4xLTguNS0zLjItMTMuOS45LTUuMiwzLjQtOS42LDcuNS0xM3M4LjgtNS4xLDE0LjEtNS4xLDYuNi44LDkuMiwyLjRjMi42LDEuNiw0LjUsMy44LDUuOSw2LjZsLTQuMywyLjNjLTIuMi00LjQtNS45LTYuNi0xMS02LjZzLTcuOCwxLjMtMTAuOSw0LTUsNi01LjcsMTAuMWMtLjcsNC4xLDAsNy41LDIuMiwxMC4yLDIuMiwyLjcsNS40LDQuMSw5LjcsNC4xczYuNy0uOSw5LjMtMi43YzIuNS0xLjgsNC4zLTQuMSw1LjMtNi45aC0xMy4zbC44LTQuNGgxOC4zWiI+PC9wYXRoPjwvZz48L2c+PC9zdmc+" alt="All The Way" />
+    <button class="scroll-arrow" id="scroll-left" onclick="scrollNav(-1)">&#8249;</button>
+    <div class="header-nav" id="header-nav">
+      <button class="nav-tab" id="tab-fr" onclick="mudarPagina('rosto')">Folha de Rosto</button>
+      <button class="nav-tab" id="tab-cl" onclick="mudarPagina('checklist')">Checklist de Documentação</button>
+      <div id="fp-proj-tabs" class="proj-tabs-wrap"></div>
+      </div>
+    <button class="scroll-arrow" id="scroll-right" onclick="scrollNav(1)">&#8250;</button>
+    <button class="btn-add-proj" onclick="fpAddProj()" title="Adicionar projeto">+</button>
+    <div class="header-right">
+      <span class="header-tag" id="hdr-empresa"></span>
+      <button class="btn-hdr" id="btn-guardar" onclick="guardarAtivo()">Guardar</button>
+      <button class="btn-hdr" onclick="document.getElementById('api-banner').classList.add('open')" title="API">⚙ API</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PÁGINA 0 — FOLHA DE ROSTO
+══════════════════════════════════════════ -->
+<div class="page active" id="page-rosto">
+<div class="fr-wrap">
+
+  <!-- ENTIDADE -->
+  <div class="fr-section">
+    <div class="fr-section-title">Entidade</div>
+    <div class="fr-grid">
+      <div class="fr-card" style="flex:2;min-width:280px;">
+        <div class="fr-field"><label>Designação Social</label><input type="text" id="fr-entidade" placeholder="Ex: All The Way - Business Consulting, Lda." /></div>
+        <div class="fr-field"><label>Morada</label><input type="text" id="fr-morada" placeholder="Morada completa" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTOS -->
+  <div class="fr-section">
+    <div class="fr-section-title">Contactos do Cliente</div>
+    <div class="fr-grid">
+      <div class="fr-card">
+        <div class="fr-card-title">Contacto 1</div>
+        <div class="fr-field"><label>Nome</label><input type="text" id="fr-ct1-nome" placeholder="Nome completo" /></div>
+        <div class="fr-field"><label>E-mail</label><input type="email" id="fr-ct1-email" placeholder="email@empresa.pt" /></div>
+        <div class="fr-field"><label>Telefone</label><input type="tel" id="fr-ct1-tel" placeholder="9XX XXX XXX" /></div>
+      </div>
+      <div class="fr-card">
+        <div class="fr-card-title">Contacto 2</div>
+        <div class="fr-field"><label>Nome</label><input type="text" id="fr-ct2-nome" placeholder="Nome completo" /></div>
+        <div class="fr-field"><label>E-mail</label><input type="email" id="fr-ct2-email" placeholder="email@empresa.pt" /></div>
+        <div class="fr-field"><label>Telefone</label><input type="tel" id="fr-ct2-tel" placeholder="9XX XXX XXX" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPONSÁVEIS ATW -->
+  <div class="fr-section">
+    <div class="fr-section-title">Responsáveis ATW</div>
+    <div class="fr-grid">
+      <div class="fr-card">
+        <div class="fr-card-title">Responsável ATW 1</div>
+        <div class="fr-field"><label>Nome</label><input type="text" id="fr-atw1-nome" placeholder="Nome completo" /><span class="fr-badge">Preenchido pela ATW</span></div>
+        <div class="fr-field"><label>E-mail</label><input type="email" id="fr-atw1-email" placeholder="email@alltheway.pt" /></div>
+        <div class="fr-field"><label>Telefone</label><input type="tel" id="fr-atw1-tel" placeholder="9XX XXX XXX" /></div>
+      </div>
+      <div class="fr-card">
+        <div class="fr-card-title">Responsável ATW 2</div>
+        <div class="fr-field"><label>Nome</label><input type="text" id="fr-atw2-nome" placeholder="Nome completo" /><span class="fr-badge">Preenchido pela ATW</span></div>
+        <div class="fr-field"><label>E-mail</label><input type="email" id="fr-atw2-email" placeholder="email@alltheway.pt" /></div>
+        <div class="fr-field"><label>Telefone</label><input type="tel" id="fr-atw2-tel" placeholder="9XX XXX XXX" /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DADOS DA EMPRESA -->
+  <div class="fr-section">
+    <div class="fr-section-title">Dados da Empresa</div>
+    <div class="fr-grid">
+      <div class="fr-card">
+        <div class="fr-field"><label>NIF</label><input type="text" id="fr-nif" placeholder="Ex: 514 653 396" maxlength="11" /></div>
+        <div class="fr-field"><label>NISS</label><input type="text" id="fr-niss" placeholder="Ex: 12345678910" maxlength="11" /></div>
+        <div class="fr-field"><label>Dimensão</label><select id="fr-dimensao" style="border:1px solid #DDD;border-radius:3px;padding:6px 10px;font-family:Tahoma,Arial,sans-serif;font-size:12px;color:var(--dark);background:#FAFAFA;width:100%;cursor:pointer;" onchange="frSave()"><option value="">Selecionar…</option><option>Micro empresa</option><option>Pequena empresa</option><option>Média empresa</option><option>Small mid cap</option><option>Grande empresa</option></select></div>
+      </div>
+      <div class="fr-card">
+        <div class="fr-field"><label>Capital Social</label><input type="text" id="fr-capital" placeholder="Ex: 5.000,00 €" /></div>
+        <div class="fr-field"><label>CAE Principal</label><input type="text" id="fr-cae-p" placeholder="Ex: 82110 — Serviços Administrativos" /></div>
+        <div class="fr-field"><label>CAE Secundário</label><input type="text" id="fr-cae-s" placeholder="n.a." /></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <div class="fr-section">
+    <div class="fr-section-title">Projetos</div>
+    <div class="fr-proj-grid">
+
+      <div class="fr-proj-card">
+        <div class="fr-proj-dot" id="fr-dot-2023" style="background:#AAA;"></div>
+        <div class="fr-proj-card-name">SIFIDE II 2023</div>
+        <div class="fr-proj-field"><label>Despesa elegível</label><input type="text" id="fr-p23-desp" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-field"><label>Crédito de Imposto</label><input type="text" id="fr-p23-cred" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-status-wrap">
+          <select id="fr-p23-status" class="fr-proj-status-sel" onchange="frUpdateDot('2023');frSave()">
+            <option value="execucao">Em execução</option>
+            <option value="aguardar">A aguardar decisão</option>
+            <option value="encerrado">Encerrado</option>
+            <option value="acompanhamento">Em acompanhamento</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fr-proj-card">
+        <div class="fr-proj-dot" id="fr-dot-2024" style="background:#AAA;"></div>
+        <div class="fr-proj-card-name">SIFIDE II 2024</div>
+        <div class="fr-proj-field"><label>Despesa elegível</label><input type="text" id="fr-p24-desp" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-field"><label>Crédito de Imposto</label><input type="text" id="fr-p24-cred" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-status-wrap">
+          <select id="fr-p24-status" class="fr-proj-status-sel" onchange="frUpdateDot('2024');frSave()">
+            <option value="execucao">Em execução</option>
+            <option value="aguardar">A aguardar decisão</option>
+            <option value="encerrado">Encerrado</option>
+            <option value="acompanhamento">Em acompanhamento</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fr-proj-card">
+        <div class="fr-proj-dot" id="fr-dot-2025" style="background:#AAA;"></div>
+        <div class="fr-proj-card-name">SIFIDE II 2025</div>
+        <div class="fr-proj-field"><label>Despesa elegível</label><input type="text" id="fr-p25-desp" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-field"><label>Crédito de Imposto</label><input type="text" id="fr-p25-cred" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-status-wrap">
+          <select id="fr-p25-status" class="fr-proj-status-sel" onchange="frUpdateDot('2025');frSave()">
+            <option value="execucao">Em execução</option>
+            <option value="aguardar">A aguardar decisão</option>
+            <option value="encerrado">Encerrado</option>
+            <option value="acompanhamento">Em acompanhamento</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fr-proj-card">
+        <div class="fr-proj-dot" id="fr-dot-siird" style="background:#AAA;"></div>
+        <div class="fr-proj-card-name">SI I&D</div>
+        <div class="fr-proj-field"><label>Investimento elegível</label><input type="text" id="fr-psi-inv" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-field"><label>Incentivo</label><input type="text" id="fr-psi-inc" placeholder="0,00 €" oninput="frSave()" /></div>
+        <div class="fr-proj-status-wrap">
+          <select id="fr-psi-status" class="fr-proj-status-sel" onchange="frUpdateDot('siird');frSave()">
+            <option value="execucao">Em execução</option>
+            <option value="aguardar">A aguardar decisão</option>
+            <option value="encerrado">Encerrado</option>
+            <option value="acompanhamento">Em acompanhamento</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INDICADORES DE DESEMPENHO -->
+  <div class="fr-section">
+    <div class="fr-section-title">Indicadores de Desempenho Fiscal e Financeiro</div>
+    <div class="fr-stat-grid">
+
+      <div class="fr-stat-block">
+        <div class="fr-stat-block-header">
+          <div class="fr-stat-block-title">I. Benefícios Fiscais</div>
+          <div class="fr-stat-total-wrap"><span class="fr-stat-total-label">Total</span><span class="fr-stat-total" id="fr-tot-bf">0,00 €</span></div>
+        </div>
+        <div class="fr-stat-row"><label>A. Dedução à coleta</label><input type="text" id="fr-st-a" placeholder="0,00 €" oninput="frSave();frCalcTotals()" /></div>
+        <div class="fr-stat-row"><label>B. Dedução ao LT</label><input type="text" id="fr-st-b" placeholder="0,00 €" oninput="frSave();frCalcTotals()" /></div>
+      </div>
+
+      <div class="fr-stat-block">
+        <div class="fr-stat-block-header">
+          <div class="fr-stat-block-title">II. Incentivos Financeiros</div>
+          <div class="fr-stat-total-wrap"><span class="fr-stat-total-label">Total</span><span class="fr-stat-total" id="fr-tot-if">0,00 €</span></div>
+        </div>
+        <div class="fr-stat-row"><label>A. SI I&amp;D <span style="font-size:10px;color:var(--slate);font-weight:normal;">(n.º proj. <input type="text" id="fr-st-c-num" placeholder="—" oninput="frSave()" style="border:none;border-bottom:1px dashed #CCC;width:40px;font-family:Tahoma,Arial,sans-serif;font-size:10px;color:var(--slate);background:none;outline:none;padding:1px 2px;vertical-align:baseline;" />)</span></label><input type="text" id="fr-st-c" placeholder="0,00 €" oninput="frSave();frCalcTotals()" /></div>
+        <div class="fr-stat-row"><label>B. Internacionalização <span style="font-size:10px;color:var(--slate);font-weight:normal;">(n.º proj. <input type="text" id="fr-st-d-num" placeholder="—" oninput="frSave()" style="border:none;border-bottom:1px dashed #CCC;width:40px;font-family:Tahoma,Arial,sans-serif;font-size:10px;color:var(--slate);background:none;outline:none;padding:1px 2px;vertical-align:baseline;" />)</span></label><input type="text" id="fr-st-d" placeholder="0,00 €" oninput="frSave();frCalcTotals()" /></div>
+        <div class="fr-stat-row"><label>C. Qualificação <span style="font-size:10px;color:var(--slate);font-weight:normal;">(n.º proj. <input type="text" id="fr-st-e-num" placeholder="—" oninput="frSave()" style="border:none;border-bottom:1px dashed #CCC;width:40px;font-family:Tahoma,Arial,sans-serif;font-size:10px;color:var(--slate);background:none;outline:none;padding:1px 2px;vertical-align:baseline;" />)</span></label><input type="text" id="fr-st-e" placeholder="0,00 €" oninput="frSave();frCalcTotals()" /></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer" style="margin-top:36px;">
+    <div>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8yIiB2aWV3Qm94PSIwIDAgODYwLjcgNDA1LjYiPjxkZWZzPjxzdHlsZT4gICAgICAuc3QwIHsgICAgICAgIGZpbGw6ICNmZmZmZmY7ICAgICAgfSAgICA8L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjMyNy40IDI1MC40IDMyNy40IDk2LjMgMTczLjIgMjUwLjQgMzI3LjQgMjUwLjQiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijc1MS4zIDk2LjMgNjM1LjYgOTYuMyA1OTcuMiA5Ni4zIDQ4MS41IDk2LjMgNDgxLjUgMjUwLjQgNTk3LjIgMTM0LjcgNTk3LjIgMjUwLjQgNzUxLjMgOTYuMyI+PC9wb2x5Z29uPjxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMzQ2LjYgMCAzMDguMSAzOC41IDM4NS4yIDM4LjYgMzg1LjIgMjUxLjIgNDIzLjggMjUxLjIgNDIzLjggMzguNyA1MDAuNyAzOC43IDQ2Mi4yIC4yIDM0Ni42IDAiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjQyMy43IDMwOC4zIDExNS42IDMwOC4zIDc3LjEgMzQ2LjcgMzg1LjMgMzQ2LjkgNDIzLjcgMzA4LjMiPjwvcG9seWdvbj48cG9seWxpbmUgY2xhc3M9InN0MCIgcG9pbnRzPSIwIDM0Ni42IDM4LjUgMzQ2LjYgNzcgMzA4LjEgMzguNSAzMDguMSI+PC9wb2x5bGluZT48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjUwMC44IC4yIDUzOS4yIDM4LjYgNzMyIDM4LjYgNzcwLjQgLjIgNTAwLjggLjIiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijg0Ny41IC4yIDgwOSAuMiA3NzAuNCAzOC43IDgwOS4xIDM4LjYgODQ3LjUgLjIiPjwvcG9seWdvbj48L2c+PGc+PHBhdGggY2xhc3M9InN0MCIgZD0iTTQ4OS4yLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk00NzkuOCwzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTUyMC4xLDMzNy40aDEzLjNsLTEuNyw5LjVoLTIzLjFsNi44LTM4LjVoOS44bC01LjEsMjloMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTUyLjgsMzM3LjRoMTMuM2wtMS43LDkuNWgtMjMuMWw2LjgtMzguNWg5LjhsLTUuMSwyOWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MjUuOCwzMDguNGwtMS43LDkuNWgtOS41bC01LjEsMjloLTkuOGw1LjEtMjloLTkuNWwxLjctOS41aDI4LjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTY1Ni4xLDMwOC40aDkuOGwtNi43LDM4LjVoLTkuOGwyLjYtMTQuOGgtMTAuOGwtMi42LDE0LjhoLTkuOGw2LjgtMzguNWg5LjhsLTIuNSwxNC4zaDEwLjhsMi41LTE0LjNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTcwMC45LDMxNy41aC0xNC42bC0xLDUuNGgxMy4zbC0xLjcsOWgtMTMuMmwtMSw1LjdoMTQuOWwtMS42LDkuMmgtMjQuOGw2LjgtMzguNWgyNC41bC0xLjcsOS4yaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTczMi44LDM0Ni45bC0zLjQtMzguNWgxMGwxLjksMjQuMywxMS4xLTI0LjNoNy45bDIuNiwyNC4zLDEwLjQtMjQuM2gxMC44bC0xNy41LDM4LjVoLTEwLjRsLTIuNC0yMS44LTEwLDIxLjhoLTEwLjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTgwOC4xLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk03OTguNywzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg2MC43LDMwOC40bC0xNi4zLDIxLjgtMywxNi43aC05LjhsMy0xNi44LTguNi0yMS43aDEwLjVsNC4yLDEyLjQsOC40LTEyLjRoMTEuN1oiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDgzLjcsNDA1LjZjLTUuNSwwLTkuOC0xLjktMTIuNy01LjdzLTQtOC40LTMtMTMuN2MuOS01LjMsMy40LTkuNiw3LjUtMTMuMXM4LjctNS4yLDEzLjktNS4yLDYuNi44LDkuMSwyLjRjMi41LDEuNiw0LjUsMy44LDUuNyw2LjVsLTQuMywyLjNjLTItNC40LTUuNi02LjUtMTAuOC02LjVzLTcuNywxLjQtMTAuOCw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNC4xLDAsNy41LDIuMiwxMC4xczUuMiw0LDkuMyw0LDUuMS0uNiw3LjMtMS44LDQuMS0yLjgsNS41LTQuOWw0LDIuNWMtMiwyLjctNC41LDQuOS03LjUsNi41cy02LjMsMi40LTkuNywyLjRoMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTI5LjYsNDA1LjZjLTUuMiwwLTkuNC0xLjktMTIuNS01LjgtMy4xLTMuOS00LjEtOC40LTMuMi0xMy42LjktNS4zLDMuNC05LjYsNy41LTEzLjEsNC4xLTMuNSw4LjktNS4yLDE0LjMtNS4yczkuNCwyLDEyLjUsNS45YzMuMSwzLjksNC4yLDguNSwzLjMsMTMuOC0uOSw1LjMtMy41LDkuNi03LjYsMTNzLTguOSw1LjEtMTQuNCw1LjFaTTUzMC4zLDQwMC45YzQuMSwwLDcuNy0xLjMsMTAuOC00czUtNiw1LjctMTBjLjctNCwwLTcuNC0yLjMtMTAuMnMtNS40LTQuMi05LjQtNC4yLTcuNiwxLjQtMTAuNyw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNCwwLDcuMywyLjIsMTAuMSwyLjIsMi43LDUuMyw0LjEsOS4zLDQuMWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NjIuMiw0MDVsNi40LTM2LjRoMy41bDE0LjMsMjcuNSw0LjgtMjcuNWg0LjhsLTYuNCwzNi40aC0zLjdsLTE0LjEtMjcuMy00LjgsMjcuM2gtNC44WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MTcsNDA1LjZjLTMuNSwwLTYuMy0uOC04LjUtMi40LTIuMi0xLjYtMy43LTMuOC00LjQtNi42bDQuMy0yLjJjLjksNC4zLDMuOSw2LjUsOC45LDYuNXM0LjMtLjUsNS44LTEuNGMxLjUtMSwyLjQtMi4yLDIuOC0zLjkuMi0xLC4yLTEuOC0uMS0yLjZzLS45LTEuNC0xLjctMmMtLjktLjYtMS43LTEtMi41LTEuMy0uOC0uMy0xLjgtLjctMy4yLTEuMi0xLjUtLjUtMi44LTEtMy45LTEuNnMtMi4xLTEuMi0zLjItMi4xYy0xLjEtLjktMS44LTItMi4yLTMuM3MtLjQtMi44LS4xLTQuNWMuNi0zLDIuMS01LjMsNC41LTYuOSwyLjQtMS42LDUuMS0yLjQsOC4xLTIuNHM1LjUuNyw3LjQsMi4yYzIsMS41LDMuMywzLjQsNC4yLDUuN2wtNC4zLDIuMmMtMS4zLTMuNi0zLjktNS40LTcuNy01LjRzLTMuNC41LTQuOCwxLjNjLTEuNC45LTIuMywyLjEtMi42LDMuNy0uMi44LS4yLDEuNSwwLDIuMi4yLjYuNSwxLjIuOSwxLjYuNC41LDEsLjksMS43LDEuMy44LjQsMS41LjgsMi4xLDFzMS41LjYsMi42LDFjMS4yLjUsMi4yLjksMi45LDEuMXMxLjcuOCwyLjgsMS40YzEuMS43LDIsMS40LDIuNSwyLjFzMSwxLjcsMS4zLDIuOS4zLDIuNSwwLDMuOWMtLjYsMy0yLjEsNS40LTQuNiw3LTIuNSwxLjYtNS41LDIuNC05LDIuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NTYuNSw0MDUuNmMtNC4yLDAtNy40LTEuMi05LjYtMy42LTIuMi0yLjQtMy01LjUtMi40LTkuM2w0LjItMjQuMmg0LjhsLTQuMiwyNGMtLjUsMi41LDAsNC42LDEuMiw2LjFzMy4zLDIuMyw2LjEsMi4zLDUuMi0uOCw3LTIuM2MxLjgtMS41LDIuOS0zLjYsMy40LTYuMWw0LjItMjRoNC44bC00LjIsMjQuMmMtLjcsNC4xLTIuNSw3LjItNS4zLDkuNXMtNi4xLDMuNC0xMC4xLDMuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02OTAuMyw0MDAuNGgxNS44bC0uOCw0LjZoLTIwLjVsNi40LTM2LjRoNC44bC01LjYsMzEuOFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzQzLjksMzY4LjZsLS44LDQuNmgtMTAuOGwtNS42LDMxLjhoLTQuOGw1LjYtMzEuOGgtMTAuN2wuOC00LjZoMjYuMywwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTYuNSwzNjguNmg0LjhsLTYuNCwzNi40aC00LjhsNi40LTM2LjRaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MC41LDQwNWw2LjQtMzYuNGgzLjVsMTQuMywyNy41LDQuOC0yNy41aDQuOGwtNi40LDM2LjRoLTMuN2wtMTQuMS0yNy4zLTQuOCwyNy4zaC00LjhaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg1MS45LDM4Ni45bC0uNCwyLjFjLS44LDQuOC0zLjEsOC44LTYuOCwxMS45LTMuNywzLjEtOC4yLDQuNy0xMy41LDQuN3MtMTAuMS0xLjktMTMuMi01LjhjLTMuMS0zLjgtNC4xLTguNS0zLjItMTMuOS45LTUuMiwzLjQtOS42LDcuNS0xM3M4LjgtNS4xLDE0LjEtNS4xLDYuNi44LDkuMiwyLjRjMi42LDEuNiw0LjUsMy44LDUuOSw2LjZsLTQuMywyLjNjLTIuMi00LjQtNS45LTYuNi0xMS02LjZzLTcuOCwxLjMtMTAuOSw0LTUsNi01LjcsMTAuMWMtLjcsNC4xLDAsNy41LDIuMiwxMC4yLDIuMiwyLjcsNS40LDQuMSw5LjcsNC4xczYuNy0uOSw5LjMtMi43YzIuNS0xLjgsNC4zLTQuMSw1LjMtNi45aC0xMy4zbC44LTQuNGgxOC4zWiI+PC9wYXRoPjwvZz48L2c+PC9zdmc+" alt="All The Way" style="height:24px;display:block;margin-bottom:5px;" />
+      <div class="footer-text">All The Way — Business Consulting</div>
+      <div class="footer-info">Alameda das Antas 32, 4350-414 Porto · geral@alltheway.pt</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PÁGINA 1 — CHECKLIST
+══════════════════════════════════════════ -->
+<div class="page" id="page-checklist">
+<div class="wrap">
+
+  <!-- BANNER API KEY -->
+  <div class="api-banner" id="api-banner">
+    <p>⚠ Para gerar drafts com IA, introduza a sua chave Anthropic (<a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--teal);">console.anthropic.com</a> — começa por <strong>sk-ant-</strong>).</p>
+    <input type="password" id="api-key-input" placeholder="sk-ant-api03-…" />
+    <button class="btn-api-save" onclick="guardarChave()">Guardar chave</button>
+    <button class="btn-api-dismiss" onclick="document.getElementById('api-banner').classList.remove('open')" title="Fechar">×</button>
+  </div>
+
+  <div class="id-card">
+    <div class="field"><label>Nome do responsável</label><input type="text" id="cl-nome" placeholder="Nome completo" oninput="syncEmpresa()" /></div>
+    <div class="field"><label>Empresa</label><input type="text" id="cl-empresa" placeholder="Designação social" oninput="syncEmpresa()" /></div>
+    <div class="field"><label>NIPC</label><input type="text" id="cl-nipc" placeholder="NIF da empresa" maxlength="9" /></div>
+    <div class="field" style="max-width:180px;"><label>Última actualização</label><input type="text" id="cl-data" readonly style="background:#F2F2F2;color:var(--slate);" /></div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-bar-wrap">
+      <div class="prog-title">Progresso de entrega</div>
+      <div class="prog-bar"><div class="prog-fill" id="cl-prog-bar" style="width:0%"></div></div>
+      <div class="prog-pct" id="cl-prog-pct">0 de 20 itens entregues</div>
+    </div>
+    <div class="prog-stats">
+      <div class="stat"><div class="stat-n" id="cl-s-total">20</div><div class="stat-l">Total</div></div>
+      <div class="stat"><div class="stat-n" id="cl-s-entre">0</div><div class="stat-l">Entregues</div></div>
+      <div class="stat"><div class="stat-n ok" id="cl-s-ok">0</div><div class="stat-l">Validados</div></div>
+    </div>
+  </div>
+
+  <div id="cl-root"></div>
+
+  <div class="footer" style="margin-top:36px;">
+    <div>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8yIiB2aWV3Qm94PSIwIDAgODYwLjcgNDA1LjYiPjxkZWZzPjxzdHlsZT4gICAgICAuc3QwIHsgICAgICAgIGZpbGw6ICNmZmZmZmY7ICAgICAgfSAgICA8L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjMyNy40IDI1MC40IDMyNy40IDk2LjMgMTczLjIgMjUwLjQgMzI3LjQgMjUwLjQiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijc1MS4zIDk2LjMgNjM1LjYgOTYuMyA1OTcuMiA5Ni4zIDQ4MS41IDk2LjMgNDgxLjUgMjUwLjQgNTk3LjIgMTM0LjcgNTk3LjIgMjUwLjQgNzUxLjMgOTYuMyI+PC9wb2x5Z29uPjxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMzQ2LjYgMCAzMDguMSAzOC41IDM4NS4yIDM4LjYgMzg1LjIgMjUxLjIgNDIzLjggMjUxLjIgNDIzLjggMzguNyA1MDAuNyAzOC43IDQ2Mi4yIC4yIDM0Ni42IDAiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjQyMy43IDMwOC4zIDExNS42IDMwOC4zIDc3LjEgMzQ2LjcgMzg1LjMgMzQ2LjkgNDIzLjcgMzA4LjMiPjwvcG9seWdvbj48cG9seWxpbmUgY2xhc3M9InN0MCIgcG9pbnRzPSIwIDM0Ni42IDM4LjUgMzQ2LjYgNzcgMzA4LjEgMzguNSAzMDguMSI+PC9wb2x5bGluZT48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjUwMC44IC4yIDUzOS4yIDM4LjYgNzMyIDM4LjYgNzcwLjQgLjIgNTAwLjggLjIiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijg0Ny41IC4yIDgwOSAuMiA3NzAuNCAzOC43IDgwOS4xIDM4LjYgODQ3LjUgLjIiPjwvcG9seWdvbj48L2c+PGc+PHBhdGggY2xhc3M9InN0MCIgZD0iTTQ4OS4yLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk00NzkuOCwzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTUyMC4xLDMzNy40aDEzLjNsLTEuNyw5LjVoLTIzLjFsNi44LTM4LjVoOS44bC01LjEsMjloMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTUyLjgsMzM3LjRoMTMuM2wtMS43LDkuNWgtMjMuMWw2LjgtMzguNWg5LjhsLTUuMSwyOWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MjUuOCwzMDguNGwtMS43LDkuNWgtOS41bC01LjEsMjloLTkuOGw1LjEtMjloLTkuNWwxLjctOS41aDI4LjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTY1Ni4xLDMwOC40aDkuOGwtNi43LDM4LjVoLTkuOGwyLjYtMTQuOGgtMTAuOGwtMi42LDE0LjhoLTkuOGw2LjgtMzguNWg5LjhsLTIuNSwxNC4zaDEwLjhsMi41LTE0LjNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTcwMC45LDMxNy41aC0xNC42bC0xLDUuNGgxMy4zbC0xLjcsOWgtMTMuMmwtMSw1LjdoMTQuOWwtMS42LDkuMmgtMjQuOGw2LjgtMzguNWgyNC41bC0xLjcsOS4yaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTczMi44LDM0Ni45bC0zLjQtMzguNWgxMGwxLjksMjQuMywxMS4xLTI0LjNoNy45bDIuNiwyNC4zLDEwLjQtMjQuM2gxMC44bC0xNy41LDM4LjVoLTEwLjRsLTIuNC0yMS44LTEwLDIxLjhoLTEwLjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTgwOC4xLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk03OTguNywzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg2MC43LDMwOC40bC0xNi4zLDIxLjgtMywxNi43aC05LjhsMy0xNi44LTguNi0yMS43aDEwLjVsNC4yLDEyLjQsOC40LTEyLjRoMTEuN1oiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDgzLjcsNDA1LjZjLTUuNSwwLTkuOC0xLjktMTIuNy01LjdzLTQtOC40LTMtMTMuN2MuOS01LjMsMy40LTkuNiw3LjUtMTMuMXM4LjctNS4yLDEzLjktNS4yLDYuNi44LDkuMSwyLjRjMi41LDEuNiw0LjUsMy44LDUuNyw2LjVsLTQuMywyLjNjLTItNC40LTUuNi02LjUtMTAuOC02LjVzLTcuNywxLjQtMTAuOCw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNC4xLDAsNy41LDIuMiwxMC4xczUuMiw0LDkuMyw0LDUuMS0uNiw3LjMtMS44LDQuMS0yLjgsNS41LTQuOWw0LDIuNWMtMiwyLjctNC41LDQuOS03LjUsNi41cy02LjMsMi40LTkuNywyLjRoMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTI5LjYsNDA1LjZjLTUuMiwwLTkuNC0xLjktMTIuNS01LjgtMy4xLTMuOS00LjEtOC40LTMuMi0xMy42LjktNS4zLDMuNC05LjYsNy41LTEzLjEsNC4xLTMuNSw4LjktNS4yLDE0LjMtNS4yczkuNCwyLDEyLjUsNS45YzMuMSwzLjksNC4yLDguNSwzLjMsMTMuOC0uOSw1LjMtMy41LDkuNi03LjYsMTNzLTguOSw1LjEtMTQuNCw1LjFaTTUzMC4zLDQwMC45YzQuMSwwLDcuNy0xLjMsMTAuOC00czUtNiw1LjctMTBjLjctNCwwLTcuNC0yLjMtMTAuMnMtNS40LTQuMi05LjQtNC4yLTcuNiwxLjQtMTAuNyw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNCwwLDcuMywyLjIsMTAuMSwyLjIsMi43LDUuMyw0LjEsOS4zLDQuMWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NjIuMiw0MDVsNi40LTM2LjRoMy41bDE0LjMsMjcuNSw0LjgtMjcuNWg0LjhsLTYuNCwzNi40aC0zLjdsLTE0LjEtMjcuMy00LjgsMjcuM2gtNC44WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MTcsNDA1LjZjLTMuNSwwLTYuMy0uOC04LjUtMi40LTIuMi0xLjYtMy43LTMuOC00LjQtNi42bDQuMy0yLjJjLjksNC4zLDMuOSw2LjUsOC45LDYuNXM0LjMtLjUsNS44LTEuNGMxLjUtMSwyLjQtMi4yLDIuOC0zLjkuMi0xLC4yLTEuOC0uMS0yLjZzLS45LTEuNC0xLjctMmMtLjktLjYtMS43LTEtMi41LTEuMy0uOC0uMy0xLjgtLjctMy4yLTEuMi0xLjUtLjUtMi44LTEtMy45LTEuNnMtMi4xLTEuMi0zLjItMi4xYy0xLjEtLjktMS44LTItMi4yLTMuM3MtLjQtMi44LS4xLTQuNWMuNi0zLDIuMS01LjMsNC41LTYuOSwyLjQtMS42LDUuMS0yLjQsOC4xLTIuNHM1LjUuNyw3LjQsMi4yYzIsMS41LDMuMywzLjQsNC4yLDUuN2wtNC4zLDIuMmMtMS4zLTMuNi0zLjktNS40LTcuNy01LjRzLTMuNC41LTQuOCwxLjNjLTEuNC45LTIuMywyLjEtMi42LDMuNy0uMi44LS4yLDEuNSwwLDIuMi4yLjYuNSwxLjIuOSwxLjYuNC41LDEsLjksMS43LDEuMy44LjQsMS41LjgsMi4xLDFzMS41LjYsMi42LDFjMS4yLjUsMi4yLjksMi45LDEuMXMxLjcuOCwyLjgsMS40YzEuMS43LDIsMS40LDIuNSwyLjFzMSwxLjcsMS4zLDIuOS4zLDIuNSwwLDMuOWMtLjYsMy0yLjEsNS40LTQuNiw3LTIuNSwxLjYtNS41LDIuNC05LDIuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NTYuNSw0MDUuNmMtNC4yLDAtNy40LTEuMi05LjYtMy42LTIuMi0yLjQtMy01LjUtMi40LTkuM2w0LjItMjQuMmg0LjhsLTQuMiwyNGMtLjUsMi41LDAsNC42LDEuMiw2LjFzMy4zLDIuMyw2LjEsMi4zLDUuMi0uOCw3LTIuM2MxLjgtMS41LDIuOS0zLjYsMy40LTYuMWw0LjItMjRoNC44bC00LjIsMjQuMmMtLjcsNC4xLTIuNSw3LjItNS4zLDkuNXMtNi4xLDMuNC0xMC4xLDMuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02OTAuMyw0MDAuNGgxNS44bC0uOCw0LjZoLTIwLjVsNi40LTM2LjRoNC44bC01LjYsMzEuOFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzQzLjksMzY4LjZsLS44LDQuNmgtMTAuOGwtNS42LDMxLjhoLTQuOGw1LjYtMzEuOGgtMTAuN2wuOC00LjZoMjYuMywwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTYuNSwzNjguNmg0LjhsLTYuNCwzNi40aC00LjhsNi40LTM2LjRaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MC41LDQwNWw2LjQtMzYuNGgzLjVsMTQuMywyNy41LDQuOC0yNy41aDQuOGwtNi40LDM2LjRoLTMuN2wtMTQuMS0yNy4zLTQuOCwyNy4zaC00LjhaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg1MS45LDM4Ni45bC0uNCwyLjFjLS44LDQuOC0zLjEsOC44LTYuOCwxMS45LTMuNywzLjEtOC4yLDQuNy0xMy41LDQuN3MtMTAuMS0xLjktMTMuMi01LjhjLTMuMS0zLjgtNC4xLTguNS0zLjItMTMuOS45LTUuMiwzLjQtOS42LDcuNS0xM3M4LjgtNS4xLDE0LjEtNS4xLDYuNi44LDkuMiwyLjRjMi42LDEuNiw0LjUsMy44LDUuOSw2LjZsLTQuMywyLjNjLTIuMi00LjQtNS45LTYuNi0xMS02LjZzLTcuOCwxLjMtMTAuOSw0LTUsNi01LjcsMTAuMWMtLjcsNC4xLDAsNy41LDIuMiwxMC4yLDIuMiwyLjcsNS40LDQuMSw5LjcsNC4xczYuNy0uOSw5LjMtMi43YzIuNS0xLjgsNC4zLTQuMSw1LjMtNi45aC0xMy4zbC44LTQuNGgxOC4zWiI+PC9wYXRoPjwvZz48L2c+PC9zdmc+" alt="All The Way" style="height:24px;display:block;margin-bottom:5px;" />
+      <div class="footer-text">All The Way — Business Consulting</div>
+      <div class="footer-info">Alameda das Antas 32, 4350-414 Porto · geral@alltheway.pt</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PÁGINA 2 — FICHA DE PROJETO
+══════════════════════════════════════════ -->
+<div class="page" id="page-ficha">
+<div class="wrap">
+
+  <div class="id-card">
+    <div class="field"><label>Nome do responsável</label><input type="text" id="fp-nome" placeholder="Nome completo" oninput="syncEmpresa()" /></div>
+    <div class="field"><label>Empresa</label><input type="text" id="fp-empresa" placeholder="Designação social" oninput="syncEmpresa()" /></div>
+    <div class="field" style="max-width:120px;"><label>Ano</label><input type="text" id="fp-ano" value="2025" /></div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-bar-wrap">
+      <div class="prog-title">Campos preenchidos</div>
+      <div class="prog-bar"><div class="prog-fill" id="fp-prog-bar" style="width:0%"></div></div>
+      <div class="prog-pct" id="fp-prog-pct">0 de 0 campos com conteúdo</div>
+    </div>
+    <div class="prog-stats">
+      <div class="stat"><div class="stat-n" id="fp-s-total">0</div><div class="stat-l">Total</div></div>
+      <div class="stat"><div class="stat-n" id="fp-s-preen">0</div><div class="stat-l">Preenchidos</div></div>
+      <div class="stat"><div class="stat-n" id="fp-s-docs">0</div><div class="stat-l">Documentos</div></div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO DO PROJETO ACTIVO -->
+  <div id="fp-proj-content"></div>
+
+  <div class="submit-bar">
+    <button class="btn-submit" id="fp-btn-submit" onclick="fpSubmeter()">Submeter à ATW</button>
+  </div>
+
+  <div class="footer" style="margin-top:36px;">
+    <div>
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8yIiB2aWV3Qm94PSIwIDAgODYwLjcgNDA1LjYiPjxkZWZzPjxzdHlsZT4gICAgICAuc3QwIHsgICAgICAgIGZpbGw6ICNmZmZmZmY7ICAgICAgfSAgICA8L3N0eWxlPjwvZGVmcz48ZyBpZD0iTGF5ZXJfMS0yIj48Zz48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjMyNy40IDI1MC40IDMyNy40IDk2LjMgMTczLjIgMjUwLjQgMzI3LjQgMjUwLjQiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijc1MS4zIDk2LjMgNjM1LjYgOTYuMyA1OTcuMiA5Ni4zIDQ4MS41IDk2LjMgNDgxLjUgMjUwLjQgNTk3LjIgMTM0LjcgNTk3LjIgMjUwLjQgNzUxLjMgOTYuMyI+PC9wb2x5Z29uPjxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMzQ2LjYgMCAzMDguMSAzOC41IDM4NS4yIDM4LjYgMzg1LjIgMjUxLjIgNDIzLjggMjUxLjIgNDIzLjggMzguNyA1MDAuNyAzOC43IDQ2Mi4yIC4yIDM0Ni42IDAiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjQyMy43IDMwOC4zIDExNS42IDMwOC4zIDc3LjEgMzQ2LjcgMzg1LjMgMzQ2LjkgNDIzLjcgMzA4LjMiPjwvcG9seWdvbj48cG9seWxpbmUgY2xhc3M9InN0MCIgcG9pbnRzPSIwIDM0Ni42IDM4LjUgMzQ2LjYgNzcgMzA4LjEgMzguNSAzMDguMSI+PC9wb2x5bGluZT48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjUwMC44IC4yIDUzOS4yIDM4LjYgNzMyIDM4LjYgNzcwLjQgLjIgNTAwLjggLjIiPjwvcG9seWdvbj48cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9Ijg0Ny41IC4yIDgwOSAuMiA3NzAuNCAzOC43IDgwOS4xIDM4LjYgODQ3LjUgLjIiPjwvcG9seWdvbj48L2c+PGc+PHBhdGggY2xhc3M9InN0MCIgZD0iTTQ4OS4yLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk00NzkuOCwzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTUyMC4xLDMzNy40aDEzLjNsLTEuNyw5LjVoLTIzLjFsNi44LTM4LjVoOS44bC01LjEsMjloMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTUyLjgsMzM3LjRoMTMuM2wtMS43LDkuNWgtMjMuMWw2LjgtMzguNWg5LjhsLTUuMSwyOWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MjUuOCwzMDguNGwtMS43LDkuNWgtOS41bC01LjEsMjloLTkuOGw1LjEtMjloLTkuNWwxLjctOS41aDI4LjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTY1Ni4xLDMwOC40aDkuOGwtNi43LDM4LjVoLTkuOGwyLjYtMTQuOGgtMTAuOGwtMi42LDE0LjhoLTkuOGw2LjgtMzguNWg5LjhsLTIuNSwxNC4zaDEwLjhsMi41LTE0LjNaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTcwMC45LDMxNy41aC0xNC42bC0xLDUuNGgxMy4zbC0xLjcsOWgtMTMuMmwtMSw1LjdoMTQuOWwtMS42LDkuMmgtMjQuOGw2LjgtMzguNWgyNC41bC0xLjcsOS4yaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTczMi44LDM0Ni45bC0zLjQtMzguNWgxMGwxLjksMjQuMywxMS4xLTI0LjNoNy45bDIuNiwyNC4zLDEwLjQtMjQuM2gxMC44bC0xNy41LDM4LjVoLTEwLjRsLTIuNC0yMS44LTEwLDIxLjhoLTEwLjlaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTgwOC4xLDM0Ni45bC0uNi01LjZoLTEyLjhsLTIuNiw1LjZoLTEwLjhsMTkuNS0zOC41aDEybDUuOSwzOC41aC0xMC41Wk03OTguNywzMzIuOWg3LjhsLTEuNC0xMy4zLTYuNCwxMy4zaDBaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg2MC43LDMwOC40bC0xNi4zLDIxLjgtMywxNi43aC05LjhsMy0xNi44LTguNi0yMS43aDEwLjVsNC4yLDEyLjQsOC40LTEyLjRoMTEuN1oiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDgzLjcsNDA1LjZjLTUuNSwwLTkuOC0xLjktMTIuNy01LjdzLTQtOC40LTMtMTMuN2MuOS01LjMsMy40LTkuNiw3LjUtMTMuMXM4LjctNS4yLDEzLjktNS4yLDYuNi44LDkuMSwyLjRjMi41LDEuNiw0LjUsMy44LDUuNyw2LjVsLTQuMywyLjNjLTItNC40LTUuNi02LjUtMTAuOC02LjVzLTcuNywxLjQtMTAuOCw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNC4xLDAsNy41LDIuMiwxMC4xczUuMiw0LDkuMyw0LDUuMS0uNiw3LjMtMS44LDQuMS0yLjgsNS41LTQuOWw0LDIuNWMtMiwyLjctNC41LDQuOS03LjUsNi41cy02LjMsMi40LTkuNywyLjRoMFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTI5LjYsNDA1LjZjLTUuMiwwLTkuNC0xLjktMTIuNS01LjgtMy4xLTMuOS00LjEtOC40LTMuMi0xMy42LjktNS4zLDMuNC05LjYsNy41LTEzLjEsNC4xLTMuNSw4LjktNS4yLDE0LjMtNS4yczkuNCwyLDEyLjUsNS45YzMuMSwzLjksNC4yLDguNSwzLjMsMTMuOC0uOSw1LjMtMy41LDkuNi03LjYsMTNzLTguOSw1LjEtMTQuNCw1LjFaTTUzMC4zLDQwMC45YzQuMSwwLDcuNy0xLjMsMTAuOC00czUtNiw1LjctMTBjLjctNCwwLTcuNC0yLjMtMTAuMnMtNS40LTQuMi05LjQtNC4yLTcuNiwxLjQtMTAuNyw0LjFjLTMuMSwyLjctNSw2LjEtNS42LDEwLjEtLjcsNCwwLDcuMywyLjIsMTAuMSwyLjIsMi43LDUuMyw0LjEsOS4zLDQuMWgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NjIuMiw0MDVsNi40LTM2LjRoMy41bDE0LjMsMjcuNSw0LjgtMjcuNWg0LjhsLTYuNCwzNi40aC0zLjdsLTE0LjEtMjcuMy00LjgsMjcuM2gtNC44WiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MTcsNDA1LjZjLTMuNSwwLTYuMy0uOC04LjUtMi40LTIuMi0xLjYtMy43LTMuOC00LjQtNi42bDQuMy0yLjJjLjksNC4zLDMuOSw2LjUsOC45LDYuNXM0LjMtLjUsNS44LTEuNGMxLjUtMSwyLjQtMi4yLDIuOC0zLjkuMi0xLC4yLTEuOC0uMS0yLjZzLS45LTEuNC0xLjctMmMtLjktLjYtMS43LTEtMi41LTEuMy0uOC0uMy0xLjgtLjctMy4yLTEuMi0xLjUtLjUtMi44LTEtMy45LTEuNnMtMi4xLTEuMi0zLjItMi4xYy0xLjEtLjktMS44LTItMi4yLTMuM3MtLjQtMi44LS4xLTQuNWMuNi0zLDIuMS01LjMsNC41LTYuOSwyLjQtMS42LDUuMS0yLjQsOC4xLTIuNHM1LjUuNyw3LjQsMi4yYzIsMS41LDMuMywzLjQsNC4yLDUuN2wtNC4zLDIuMmMtMS4zLTMuNi0zLjktNS40LTcuNy01LjRzLTMuNC41LTQuOCwxLjNjLTEuNC45LTIuMywyLjEtMi42LDMuNy0uMi44LS4yLDEuNSwwLDIuMi4yLjYuNSwxLjIuOSwxLjYuNC41LDEsLjksMS43LDEuMy44LjQsMS41LjgsMi4xLDFzMS41LjYsMi42LDFjMS4yLjUsMi4yLjksMi45LDEuMXMxLjcuOCwyLjgsMS40YzEuMS43LDIsMS40LDIuNSwyLjFzMSwxLjcsMS4zLDIuOS4zLDIuNSwwLDMuOWMtLjYsMy0yLjEsNS40LTQuNiw3LTIuNSwxLjYtNS41LDIuNC05LDIuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NTYuNSw0MDUuNmMtNC4yLDAtNy40LTEuMi05LjYtMy42LTIuMi0yLjQtMy01LjUtMi40LTkuM2w0LjItMjQuMmg0LjhsLTQuMiwyNGMtLjUsMi41LDAsNC42LDEuMiw2LjFzMy4zLDIuMyw2LjEsMi4zLDUuMi0uOCw3LTIuM2MxLjgtMS41LDIuOS0zLjYsMy40LTYuMWw0LjItMjRoNC44bC00LjIsMjQuMmMtLjcsNC4xLTIuNSw3LjItNS4zLDkuNXMtNi4xLDMuNC0xMC4xLDMuNGgwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02OTAuMyw0MDAuNGgxNS44bC0uOCw0LjZoLTIwLjVsNi40LTM2LjRoNC44bC01LjYsMzEuOFoiPjwvcGF0aD48cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzQzLjksMzY4LjZsLS44LDQuNmgtMTAuOGwtNS42LDMxLjhoLTQuOGw1LjYtMzEuOGgtMTAuN2wuOC00LjZoMjYuMywwWiI+PC9wYXRoPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTYuNSwzNjguNmg0LjhsLTYuNCwzNi40aC00LjhsNi40LTM2LjRaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTc3MC41LDQwNWw2LjQtMzYuNGgzLjVsMTQuMywyNy41LDQuOC0yNy41aDQuOGwtNi40LDM2LjRoLTMuN2wtMTQuMS0yNy4zLTQuOCwyNy4zaC00LjhaIj48L3BhdGg+PHBhdGggY2xhc3M9InN0MCIgZD0iTTg1MS45LDM4Ni45bC0uNCwyLjFjLS44LDQuOC0zLjEsOC44LTYuOCwxMS45LTMuNywzLjEtOC4yLDQuNy0xMy41LDQuN3MtMTAuMS0xLjktMTMuMi01LjhjLTMuMS0zLjgtNC4xLTguNS0zLjItMTMuOS45LTUuMiwzLjQtOS42LDcuNS0xM3M4LjgtNS4xLDE0LjEtNS4xLDYuNi44LDkuMiwyLjRjMi42LDEuNiw0LjUsMy44LDUuOSw2LjZsLTQuMywyLjNjLTIuMi00LjQtNS45LTYuNi0xMS02LjZzLTcuOCwxLjMtMTAuOSw0LTUsNi01LjcsMTAuMWMtLjcsNC4xLDAsNy41LDIuMiwxMC4yLDIuMiwyLjcsNS40LDQuMSw5LjcsNC4xczYuNy0uOSw5LjMtMi43YzIuNS0xLjgsNC4zLTQuMSw1LjMtNi45aC0xMy4zbC44LTQuNGgxOC4zWiI+PC9wYXRoPjwvZz48L2c+PC9zdmc+" alt="All The Way" style="height:24px;display:block;margin-bottom:5px;" />
+      <div class="footer-text">All The Way — Business Consulting</div>
+      <div class="footer-info">Alameda das Antas 32, 4350-414 Porto · geral@alltheway.pt</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- OUTPUT ATW -->
+<div class="overlay" id="fp-overlay">
+  <div class="out-box">
+    <div class="out-hdr">
+      <div><h2>Draft — Componente Descritiva SIFIDE II 2025</h2><span id="fp-out-label">Uso exclusivo ATW</span></div>
+      <button class="btn-close" onclick="document.getElementById('fp-overlay').classList.remove('open')">Fechar</button>
+    </div>
+    <div class="out-body" id="fp-out-content"><p class="loading">A processar…</p></div>
+    <div style="padding:0 28px 24px;"><button class="btn-copy" onclick="fpCopiar()">Copiar para clipboard</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ TEMPLATES ATW ════════════════════════════════════════════════
+// Para adicionar um template: substitua o valor 'base64' pelo conteúdo
+// base64 do ficheiro real e indique o 'filename' e 'mime' correcto.
+// Exemplo de como gerar base64 em Python:
+//   import base64; print(base64.b64encode(open('file.xlsx','rb').read()).decode())
+const CL_TEMPLATES = {
+  3:  { filename:'Template_Listagem_Colaboradores.xlsx', mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  4:  { filename:'Template_Timesheets_RH_ID.xlsx',       mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  6:  { filename:'Template_Componentes_Remuneratorias.xlsx', mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  8:  { filename:'Template_Despesas_ID_AnexoII.xlsx',    mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  9:  { filename:'Template_Info_Departamento_ID.docx',   mime:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', base64:'' },
+  10: { filename:'Template_Caracterizacao_Empresa.docx', mime:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', base64:'' },
+  11: { filename:'Template_Distribuicao_RH_Formacao.xlsx', mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  12: { filename:'Template_Indicadores_Financeiros.xlsx', mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  13: { filename:'Template_Marcas_Patentes.xlsx',        mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+  14: { filename:'Template_Novos_Produtos_SIFIDE.xlsx',  mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64:'' },
+};
+function clDownloadTemplate(id){
+  const t=CL_TEMPLATES[id];
+  if(!t||!t.base64){ toast('Template ainda não disponível. A ATW irá disponibilizá-lo brevemente.'); return; }
+  const a=document.createElement('a');
+  a.href='data:'+t.mime+';base64,'+t.base64;
+  a.download=t.filename; a.click();
+}
+
+// ══ DADOS CHECKLIST ══════════════════════════════════════════════
+const CL_SECTIONS = [
+  { title:'Identificação dos Projetos e Apuramento do Crédito Fiscal', items:[
+    {id:1,title:'Dados de acesso à plataforma SIFIDE',note:'E-mail e palavra-passe (https://sifide.ani.pt/) ou designação da ATW como Responsável pela Candidatura.',pri:'Alta'},
+    {id:2,title:'Fichas de Projeto das actividades de I&D desenvolvidas',note:'Caso os projectos já estejam definidos, criar uma linha com a identificação de cada um.',pri:'Alta'},
+    {id:3,title:'Listagem dos colaboradores a 31/12/2025',note:'Função na empresa, nível de qualificação e data de admissão.',pri:'Alta'},
+    {id:4,title:'Identificação dos recursos humanos em I&D em 2025 — Anexo I',note:'Disponibilização das folhas de horas (Timesheets) preenchidas e assinadas, caso aplicável.',pri:'Alta'},
+    {id:5,title:'Extracto das declarações mensais de remunerações (DMR) — 2025',note:'Declarações entregues à Segurança Social relativas a 2025.',pri:'Alta'},
+    {id:6,title:'Mapa detalhado das componentes remuneratórias de 2025',note:'Diferentes componentes remuneratórias auferidas pelos colaboradores em 2025.',pri:'Alta'},
+    {id:7,title:'Balancete detalhado da conta 62 relativo a 2025',note:'Em formato digital editável.',pri:'Alta'},
+    {id:8,title:'Despesas de I&D relativas a 2025 — Anexo II',note:'Remeter cópias dos documentos de despesa sempre que aplicável.',pri:'Alta'},
+  ]},
+  { title:'Informação da Empresa — Anexo III', items:[
+    {id:9,title:'Informação relativa ao Departamento de I&D',note:'',pri:'Média'},
+    {id:10,title:'Caracterização geral da empresa',note:'',pri:'Média'},
+    {id:11,title:'Distribuição de RH por nível de formação [a 31/12/2025]',note:'',pri:'Média'},
+    {id:12,title:'Indicadores económico-financeiros de 2025',note:'',pri:'Média'},
+  ]},
+  { title:'Resultados da I&D — Anexo IV', items:[
+    {id:13,title:'Registo de marcas e patentes nos últimos 5 anos',note:'',pri:'Média'},
+    {id:14,title:'Novos produtos resultantes do SIFIDE desde 2023',note:'',pri:'Média'},
+  ]},
+  { title:'Documentos a Anexar ao Formulário de Candidatura', items:[
+    {id:15,title:'Detalhe das funções dos colaboradores nos projectos de I&D',note:'Template a disponibilizar pela ATW.',pri:'Baixa'},
+    {id:16,title:'Declarações de inexistência de dívidas à AT e à SS',note:'Válidas à data de candidatura.',pri:'Baixa'},
+    {id:17,title:'Informação Empresarial Simplificada (IES) de 2025',note:'Quando disponível.',pri:'Baixa'},
+    {id:18,title:'Declaração de IRC — Modelo 22 de 2025',note:'Quando disponível.',pri:'Baixa'},
+    {id:19,title:'Mapa de Despesas em I&D validado por Contabilista Certificado',note:'Template a disponibilizar pela ATW.',pri:'Baixa'},
+    {id:20,title:'Declaração do Contabilista Certificado que ateste a despesa de I&D',note:'Template a disponibilizar pela ATW.',pri:'Baixa'},
+  ]},
+];
+
+// ══ STATE ════════════════════════════════════════════════════════
+const CL_FILES = {}, FP_FILES = {};
+let clState = {}, fpState = {};
+
+// ══ SETUP / API KEY ══════════════════════════════════════════════
+function getApiKey(){ return localStorage.getItem('atw_api_key') || ''; }
+function guardarChave(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k){ toast('Introduza uma chave válida.'); return; }
+  localStorage.setItem('atw_api_key', k);
+  document.getElementById('api-banner').classList.remove('open');
+  toast('Chave guardada com sucesso.');
+}
+function checkSetup(){
+  const k = getApiKey();
+  if(!k) document.getElementById('api-banner').classList.add('open');
+  else document.getElementById('api-key-input').value = k;
+}
+
+// ══ NAVEGAÇÃO ════════════════════════════════════════════════════
+function mudarPagina(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(p==='checklist') document.getElementById('tab-cl').classList.add('active');
+  if(p==='rosto'){ document.getElementById('tab-fr').classList.add('active'); ['2023','2024','2025','siird'].forEach(x=>frUpdateDot(x)); }
+  const fn = p==='checklist'?clGuardar : p==='rosto'?frGuardar : fpGuardar;
+  document.getElementById('btn-guardar').onclick = fn;
+  fpRenderTabs();
+}
+
+
+// ══ SYNC EMPRESA HEADER ══════════════════════════════════════════
+function syncEmpresa(){
+  const e = document.getElementById('cl-empresa').value || document.getElementById('fp-empresa').value;
+  document.getElementById('hdr-empresa').textContent = e || '';
+}
+
+// ══ TOAST ════════════════════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ════════════════════════════════════════════════════════════════
+// CHECKLIST
+// ════════════════════════════════════════════════════════════════
+function clBadge(p){
+  if(p==='Alta') return '<span class="badge badge-h">Alta</span>';
+  if(p==='Média') return '<span class="badge badge-m">Média</span>';
+  return '<span class="badge badge-l">Baixa</span>';
+}
+function clRender(){
+  const root=document.getElementById('cl-root');
+  let html='';
+  CL_SECTIONS.forEach(sec=>{
+    html+=`<div class="sec-header" style="margin-top:22px;">${sec.title}</div>
+    <table class="cl-table"><thead><tr>
+      <th class="center">#</th><th>Elemento / Documentação</th><th class="center">Prioridade</th>
+      <th>Upload</th><th>Observações do cliente</th><th class="center">Entregue</th><th>Validação ATW</th>
+    </tr></thead><tbody>`;
+    sec.items.forEach(item=>{
+      const s=clState[item.id]||{};
+      const rowCls=s.val?'row-ok':'';
+      const btnCls=s.val?'active':'';
+      const chk=s.checked?'checked':'';
+      const files=(s.files||[]);
+      const hasF=files.length>0;
+      const fhtml=files.map((f,i)=>`<li><span title="${f}">${f.length>24?f.slice(0,22)+'…':f}</span><button onclick="clRemFile(${item.id},${i})">×</button></li>`).join('');
+      html+=`<tr id="clrow-${item.id}" class="${rowCls}">
+        <td class="col-num">${item.id}</td>
+        <td class="col-desc"><div class="item-title">${item.title}</div>${item.note?`<div class="item-note">${item.note}</div>`:''}</td>
+        <td class="col-pri">${clBadge(item.pri)}</td>
+        <td class="col-upload">
+          <div class="upload-zone ${hasF?'has-file':''}" onclick="document.getElementById('clf-${item.id}').click()">
+            <input type="file" id="clf-${item.id}" multiple onchange="clHandleFile(${item.id},this)" />
+            <div class="upload-label">${hasF?files.length+' ficheiro(s)':'+ Carregar'}</div>
+          </div>
+          ${fhtml?`<ul class="file-chips">${fhtml}</ul>`:''}
+          ${CL_TEMPLATES[item.id]?`<button class="btn-template" onclick="clDownloadTemplate(${item.id})">⬇ Download template ATW</button>`:''}
+        </td>
+        <td class="col-obs"><textarea class="obs-input" placeholder="Observações…" onchange="clSetObs(${item.id},this.value)" rows="2">${s.obs||''}</textarea></td>
+        <td class="col-status"><label class="client-check"><input type="checkbox" ${chk} onchange="clToggle(${item.id},this)"><span class="client-check-label">Entregue</span></label></td>
+        <td class="col-atw">
+          <button class="btn-val ${btnCls}" onclick="clSetVal(${item.id})">✓ Validado</button>
+          <textarea class="atw-note" placeholder="Nota ATW…" onchange="clSetNote(${item.id},this.value)" rows="2">${s.note||''}</textarea>
+        </td>
+      </tr>`;
+    });
+    html+='</tbody></table>';
+  });
+  root.innerHTML=html;
+  clUpdateStats();
+}
+function clHandleFile(id,input){
+  if(!clState[id]) clState[id]={};
+  if(!clState[id].files) clState[id].files=[];
+  Array.from(input.files).forEach(f=>{if(!clState[id].files.includes(f.name)) clState[id].files.push(f.name);});
+  input.value=''; clRender();
+}
+function clRemFile(id,idx){ if(clState[id]?.files) clState[id].files.splice(idx,1); clRender(); }
+function clToggle(id,el){ if(!clState[id]) clState[id]={}; clState[id].checked=el.checked; clUpdateStats(); }
+function clSetVal(id){
+  if(!clState[id]) clState[id]={};
+  clState[id].val = !clState[id].val;
+  const row=document.getElementById('clrow-'+id);
+  if(row){ row.className=clState[id].val?'row-ok':''; row.querySelector('.btn-val').classList.toggle('active',clState[id].val); }
+  clUpdateStats();
+}
+function clSetObs(id,v){ if(!clState[id]) clState[id]={}; clState[id].obs=v; }
+function clSetNote(id,v){ if(!clState[id]) clState[id]={}; clState[id].note=v; }
+function clUpdateStats(){
+  let entre=0,ok=0,total=0;
+  CL_SECTIONS.forEach(s=>s.items.forEach(item=>{
+    total++;
+    const st=clState[item.id]||{};
+    if(st.checked||(st.files?.length>0)) entre++;
+    if(st.val) ok++;
+  }));
+  const pct=total?Math.round((entre/total)*100):0;
+  document.getElementById('cl-prog-bar').style.width=pct+'%';
+  document.getElementById('cl-prog-pct').textContent=entre+' de '+total+' itens entregues ('+pct+'%)';
+  document.getElementById('cl-s-total').textContent=total;
+  document.getElementById('cl-s-entre').textContent=entre;
+  document.getElementById('cl-s-ok').textContent=ok;
+}
+function clGuardar(){
+  const payload={
+    nome:document.getElementById('cl-nome').value,
+    empresa:document.getElementById('cl-empresa').value,
+    nipc:document.getElementById('cl-nipc').value,
+    data:new Date().toLocaleString('pt-PT'),
+    state:clState
+  };
+  localStorage.setItem('atw_cl_2025',JSON.stringify(payload));
+  document.getElementById('cl-data').value=payload.data;
+  toast('Checklist guardada.');
+}
+function clCarregar(){
+  try{
+    const raw=localStorage.getItem('atw_cl_2025');
+    if(!raw) return;
+    const d=JSON.parse(raw);
+    document.getElementById('cl-nome').value=d.nome||'';
+    document.getElementById('cl-empresa').value=d.empresa||'';
+    document.getElementById('cl-nipc').value=d.nipc||'';
+    document.getElementById('cl-data').value=d.data||'';
+    clState=d.state||{};
+  }catch(e){}
+}
+
+// ════════════════════════════════════════════════════════════════
+// FICHA DE PROJETO — MULTI-PROJETO
+// ════════════════════════════════════════════════════════════════
+const FP_FIELDS = ['fp-projeto','fp-acronimo','fp-inicio','fp-fim','fp-orig','fp-obj','fp-incert','fp-arte','fp-ativ','fp-res','fp-obs-docs'];
+const FP_PROGRESS_FIELDS = ['fp-projeto','fp-inicio','fp-fim','fp-orig','fp-obj','fp-incert','fp-arte','fp-ativ','fp-res'];
+
+// Estado dos projectos: array de objectos {id, data:{}, files:{}}
+let fpProjects = [{id:1, data:{}, files:{}}];
+let fpActiveId = 1;
+let fpNextId = 2;
+
+function fpActiveProj(){ return fpProjects.find(p=>p.id===fpActiveId); }
+
+function fpProjHtml(projId){
+  return `
+  <!-- SECÇÃO 1 -->
+  <div class="sec-header">Secção 1 — Documentos de Suporte</div>
+  <div class="sec-body">
+    <div class="field-group">
+      <label>Carregue aqui os documentos relevantes para o projeto</label>
+      <div class="field-hint">Relatórios internos, fichas técnicas, fotos, vídeos, resultados de testes, publicações ou qualquer outro elemento de suporte.</div>
+    </div>
+    <div>
+      <div class="fupload-zone" id="fuz-docs" onclick="document.getElementById('ffi-docs').click()">
+        <input type="file" id="ffi-docs" multiple onchange="handleFPFiles('docs',this)" />
+        <div class="upload-label" id="ful-docs">+ Carregar documentos</div>
+      </div>
+      <ul class="file-chips" id="ffl-docs"></ul>
+    </div>
+    <div class="field-group">
+      <label>Observações sobre os documentos (opcional)</label>
+      <textarea id="fp-obs-docs" rows="3" placeholder="Contexto sobre os ficheiros carregados…" oninput="fpProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- SECÇÃO 2 -->
+  <div class="sec-header">Secção 2 — Descrição do Projeto de I&amp;D</div>
+  <div class="sec-body">
+    <div class="field-group"><label>Identificação do Projeto</label></div>
+    <div class="field-row">
+      <div class="field-group">
+        <label>Nome do Projeto</label>
+        <input type="text" id="fp-projeto" placeholder="Designação do projeto" oninput="fpProgress();fpUpdateTab()" />
+      </div>
+      <div class="field-group" style="max-width:160px;">
+        <label>Acrónimo <span style="font-size:10px;color:var(--slate);font-weight:normal;">(máx. 20 caracteres)</span></label>
+        <input type="text" id="fp-acronimo" placeholder="Ex: INNOV-AI" maxlength="20" oninput="fpProgress();fpUpdateTab()" />
+      </div>
+      <div class="field-group" style="max-width:180px;">
+        <label>Data de início</label>
+        <input type="date" id="fp-inicio" onchange="fpProgress()" />
+      </div>
+      <div class="field-group" style="max-width:180px;">
+        <label>Data de fim (real ou prevista)</label>
+        <input type="date" id="fp-fim" onchange="fpProgress()" />
+      </div>
+    </div>
+    <hr class="divider" />
+    <div class="field-group">
+      <label>Objetivos e contexto — Origem e motivação</label>
+      <div class="field-hint">Descreva o que esteve na origem do projeto. Inclua dados concretos e quantitativos sempre que possível.</div>
+      <textarea id="fp-orig" rows="6" oninput="fpProgress()" placeholder="Ex: necessidade de incorporação de tecnologia para melhorar a eficiência energética…"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Objetivos técnicos, tecnológicos e científicos</label>
+      <div class="field-hint">Quantifique sempre que possível (ex: redução do desperdício em 10%, aumento da vida útil em 20 dias).</div>
+      <textarea id="fp-obj" rows="6" oninput="fpProgress()" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Principais incertezas e desafios antecipados</label>
+      <textarea id="fp-incert" rows="5" oninput="fpProgress()" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+    </div>
+    <hr class="divider" />
+    <div class="field-group">
+      <label>Estado-da-arte e principais avanços previstos</label>
+      <div class="field-hint">Descreva o que já existe no mercado, as suas limitações e os avanços diferenciadores desta solução.</div>
+      <textarea id="fp-arte" rows="8" oninput="fpProgress()" placeholder="Soluções existentes:&#10;…&#10;&#10;Limitações:&#10;…&#10;&#10;Avanços previstos:&#10;…"></textarea>
+    </div>
+    <hr class="divider" />
+    <div class="field-group">
+      <label>Atividades de I&amp;D desenvolvidas</label>
+      <div class="field-hint">Hipóteses testadas, prototipagem, metodologia, constrangimentos encontrados e como foram superados.</div>
+      <textarea id="fp-ativ" rows="9" oninput="fpProgress()" placeholder="1. Estudos iniciais&#10;2. Especificação técnica&#10;3. Seleção de tecnologias&#10;4. Desenvolvimento&#10;5. Prototipagem&#10;6. Scale-up&#10;7. Testes e monitorização"></textarea>
+    </div>
+    <hr class="divider" />
+    <div class="field-group">
+      <label>Resultados obtidos e análise crítica dos desvios</label>
+      <div class="field-hint">Resultados técnicos alcançados, novos conhecimentos gerados, desvios face aos objetivos e necessidades futuras.</div>
+      <textarea id="fp-res" rows="8" oninput="fpProgress()" placeholder="Resultados obtidos:&#10;…&#10;&#10;Desvios e necessidades futuras:&#10;…"></textarea>
+    </div>
+  </div>`;
+}
+
+function fpRenderTabs(){
+  const tabBar = document.getElementById('fp-proj-tabs');
+  if(!tabBar) return;
+  const activePage = document.querySelector('.page.active')?.id;
+  tabBar.innerHTML = fpProjects.map(p => {
+    const acron = (p.data['fp-acronimo']||'').trim();
+    const label = acron || ('Projeto ' + p.id);
+    const isActive = p.id === fpActiveId && activePage === 'page-ficha';
+    const canClose = fpProjects.length > 1;
+    return '<button class="proj-tab' + (isActive?' active':'') + '" onclick="fpNavProj(' + p.id + ')">'
+      + '<span class="tab-line1">Ficha de Projeto</span>'
+      + '<span class="tab-line2">' + label
+      + (canClose ? '<button class="tab-close" onclick="event.stopPropagation();fpRemoveProj(' + p.id + ')" title="Remover">×</button>' : '')
+      + '</span></button>';
+  }).join('');
+}
+
+
+function fpSaveActive(){
+  const proj = fpActiveProj();
+  if(!proj) return;
+  FP_FIELDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) proj.data[id] = el.value;
+  });
+  proj.files = JSON.parse(JSON.stringify(FP_FILES));
+}
+
+function fpLoadActive(){
+  const proj = fpActiveProj();
+  if(!proj) return;
+  // Render HTML
+  document.getElementById('fp-proj-content').innerHTML = fpProjHtml(proj.id);
+  // Preencher campos
+  FP_FIELDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && proj.data[id]!==undefined) el.value = proj.data[id];
+  });
+  // Restaurar ficheiros
+  Object.keys(FP_FILES).forEach(k=>delete FP_FILES[k]);
+  Object.assign(FP_FILES, JSON.parse(JSON.stringify(proj.files||{})));
+  // Re-render upload zones
+  ['docs'].forEach(key=>{
+    const files=FP_FILES[key]||[];
+    const zone=document.getElementById('fuz-'+key);
+    const lbl=document.getElementById('ful-'+key);
+    const list=document.getElementById('ffl-'+key);
+    if(!zone) return;
+    zone.classList.toggle('has-file',files.length>0);
+    if(lbl) lbl.textContent=files.length>0?files.length+' ficheiro(s)':'+ Carregar documentos';
+    if(list) list.innerHTML=files.map((f,i)=>`<li><span title="${f}">${f.length>26?f.slice(0,24)+'…':f}</span><button onclick="removeFPFile('docs',${i})">×</button></li>`).join('');
+  });
+  fpProgress();
+  fpRenderTabs();
+}
+
+function fpSwitchProj(id){
+  fpSaveActive();
+  fpActiveId = id;
+  fpLoadActive();
+}
+function fpNavProj(id){
+  fpSaveActive();
+  fpActiveId = id;
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.getElementById('page-ficha').classList.add('active');
+  document.getElementById('tab-cl').classList.remove('active');
+  document.getElementById('btn-guardar').onclick = fpGuardar;
+  fpLoadActive();
+}
+
+
+function fpAddProj(){
+  fpSaveActive();
+  const newProj = {id: fpNextId++, data:{}, files:{}};
+  fpProjects.push(newProj);
+  fpActiveId = newProj.id;
+  fpLoadActive();
+}
+
+function fpRemoveProj(id){
+  if(fpProjects.length <= 1) return;
+  fpProjects = fpProjects.filter(p=>p.id!==id);
+  if(fpActiveId===id) fpActiveId = fpProjects[fpProjects.length-1].id;
+  fpLoadActive();
+}
+
+function fpUpdateTab(){
+  fpRenderTabs();
+}
+
+function handleFPFiles(key,input){
+  if(!FP_FILES[key]) FP_FILES[key]=[];
+  Array.from(input.files).forEach(f=>{if(!FP_FILES[key].includes(f.name)) FP_FILES[key].push(f.name);});
+  input.value='';
+  const list=document.getElementById('ffl-'+key);
+  const zone=document.getElementById('fuz-'+key);
+  const lbl=document.getElementById('ful-'+key);
+  if(list) list.innerHTML=FP_FILES[key].map((f,i)=>`<li><span title="${f}">${f.length>26?f.slice(0,24)+'…':f}</span><button onclick="removeFPFile('${key}',${i})">×</button></li>`).join('');
+  if(zone) zone.classList.toggle('has-file',FP_FILES[key].length>0);
+  if(lbl) lbl.textContent=FP_FILES[key].length>0?FP_FILES[key].length+' ficheiro(s)':'+ Carregar documentos';
+  fpProgress();
+}
+function removeFPFile(key,idx){ if(FP_FILES[key]) FP_FILES[key].splice(idx,1); handleFPFiles(key,{files:[]}); }
+
+function fpProgress(){
+  let filled=0, total=FP_PROGRESS_FIELDS.length;
+  FP_PROGRESS_FIELDS.forEach(id=>{if((document.getElementById(id)||{}).value?.trim()) filled++;});
+  const docs=(FP_FILES['docs']||[]).length;
+  const pct=total?Math.round((filled/total)*100):0;
+  document.getElementById('fp-prog-bar').style.width=pct+'%';
+  document.getElementById('fp-prog-pct').textContent=filled+' de '+total+' campos com conteúdo ('+pct+'%)';
+  document.getElementById('fp-s-total').textContent=total;
+  document.getElementById('fp-s-preen').textContent=filled;
+  document.getElementById('fp-s-docs').textContent=docs;
+}
+
+function fpGuardar(){
+  fpSaveActive();
+  const data={
+    projects: fpProjects,
+    activeId: fpActiveId,
+    nextId: fpNextId,
+    nome: document.getElementById('fp-nome').value,
+    empresa: document.getElementById('fp-empresa').value,
+    ano: document.getElementById('fp-ano').value
+  };
+  localStorage.setItem('atw_fp_2025', JSON.stringify(data));
+  toast('Ficha guardada.');
+}
+function fpCarregar(){
+  try{
+    const raw=localStorage.getItem('atw_fp_2025');
+    if(!raw){ fpLoadActive(); return; }
+    const d=JSON.parse(raw);
+    if(d.projects){ fpProjects=d.projects; fpActiveId=d.activeId||1; fpNextId=d.nextId||2; }
+    ['fp-nome','fp-empresa','fp-ano'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el&&d[id]!==undefined) el.value=d[id];
+    });
+    fpLoadActive();
+  }catch(e){ fpLoadActive(); }
+}
+
+function g(id){return (document.getElementById(id)||{}).value?.trim()||'—';}
+
+async function fpSubmeter(){
+  fpSaveActive();
+  const apiKey=getApiKey();
+  if(!apiKey){ document.getElementById('api-banner').classList.add('open'); return; }
+  const btn=document.getElementById('fp-btn-submit');
+  btn.disabled=true; btn.textContent='A processar…';
+  const empresa=document.getElementById('fp-empresa').value||'—';
+  const projeto=g('fp-projeto');
+  const acronimo=g('fp-acronimo');
+  const nome=document.getElementById('fp-nome').value||'—';
+  const ano=document.getElementById('fp-ano').value||'2025';
+  const docs=(FP_FILES['docs']||[]).join(', ')||'nenhum';
+  document.getElementById('fp-out-label').textContent=empresa+' · Uso exclusivo ATW';
+  document.getElementById('fp-overlay').classList.add('open');
+  document.getElementById('fp-out-content').innerHTML='<p class="loading">A processar informação e a gerar o draft…</p>';
+
+  const prompt=`És um consultor sénior especialista em I&D e SIFIDE II. A tua tarefa é processar a informação fornecida pelo cliente e produzir um primeiro draft rigoroso e completo da Componente Descritiva para candidatura ao SIFIDE II ${ano}.
+
+O output deve estar estruturado com texto elaborado, coerente e em português de Portugal (Acordo Ortográfico de 1990), num registo técnico-científico formal. Para cada secção, desenvolve e enriquece o conteúdo fornecido, mantendo fidelidade às informações dadas. Onde a informação for insuficiente, indica entre [colchetes] o que a ATW deve completar.
+
+Empresa: ${empresa}
+Responsável: ${nome}
+Projeto: ${projeto} (${acronimo})
+Ano: ${ano}
+Documentos carregados: ${docs}
+Observações sobre documentos: ${g('fp-obs-docs')}
+
+DADOS DO CLIENTE:
+Nome do projeto: ${projeto}
+Acrónimo: ${acronimo}
+Datas: ${g('fp-inicio')} a ${g('fp-fim')}
+
+Origem e motivação do projeto:
+${g('fp-orig')}
+
+Objetivos técnicos, tecnológicos e científicos:
+${g('fp-obj')}
+
+Principais incertezas e desafios antecipados:
+${g('fp-incert')}
+
+Estado-da-arte e principais avanços previstos:
+${g('fp-arte')}
+
+Atividades de I&D desenvolvidas:
+${g('fp-ativ')}
+
+Resultados obtidos e análise crítica dos desvios:
+${g('fp-res')}
+
+---
+Produz o draft completo com EXACTAMENTE estas 12 secções, pela ordem indicada. Usa o separador §§§ entre cada secção. Não incluas introdução, comentários nem cabeçalhos antes do primeiro §§§.
+
+SECÇÕES:
+1. SUMÁRIO EXECUTIVO DO PROJETO (~2.000 caracteres)
+2. ESCLARECIMENTO ORÇAMENTAL (~2.000 caracteres) — identifica tipos de custo prováveis; instrui a ATW com [preencher com dados financeiros]
+3. CONTEXTO INDUSTRIAL E/OU EMPRESARIAL DO PROJETO (~3.000 caracteres)
+4. MOTIVAÇÃO CIENTÍFICA/TECNOLÓGICA (~3.000 caracteres)
+5. OBJETIVOS TÉCNICO-CIENTÍFICOS (~3.000 caracteres)
+6. ESTADO DA ARTE (~9.000 caracteres)
+7. INCERTEZA CIENTÍFICA/TECNOLÓGICA (~3.000 caracteres)
+8. TRABALHO SISTEMÁTICO E METODOLOGIA (~9.000 caracteres)
+9. JUSTIFICAÇÃO DO CARÁCTER NÃO-ROTINEIRO (~3.000 caracteres)
+10. RESULTADOS OBTIDOS NO PERÍODO DE REFERÊNCIA (~3.000 caracteres)
+11. ANÁLISE CRÍTICA DOS DESVIOS E NECESSIDADES FUTURAS (~3.000 caracteres)
+12. CONCLUSÕES DO PROJETO (~3.000 caracteres)`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:8000,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await resp.json();
+    if(data.error){ throw new Error(data.error.message); }
+    const text=data.content?.map(b=>b.text||'').join('')||'';
+    fpRenderOutput(text,projeto,empresa);
+  }catch(err){
+    document.getElementById('fp-out-content').innerHTML=`<p style="color:var(--nok);">Erro: ${err.message||'Verifique a chave de API e a ligação à internet.'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='Submeter à ATW';
+}
+
+const SECNAMES=['Sumário Executivo do Projeto','Esclarecimento Orçamental','Contexto Industrial e/ou Empresarial do Projeto','Motivação Científica/Tecnológica','Objetivos Técnico-Científicos','Estado da Arte','Incerteza Científica/Tecnológica','Trabalho Sistemático e Metodologia','Justificação do Carácter Não-Rotineiro','Resultados Obtidos no Período de Referência','Análise Crítica dos Desvios e Necessidades Futuras','Conclusões do Projeto'];
+
+function fpRenderOutput(text,projeto,empresa){
+  const parts=text.split('§§§').map(s=>s.trim()).filter(Boolean);
+  let html=`<div class="meta">Empresa: <strong>${empresa}</strong> · Projeto: <strong>${projeto}</strong> · Gerado em: ${new Date().toLocaleString('pt-PT')}</div>`;
+  parts.forEach((part,i)=>{
+    const title=SECNAMES[i]||('Secção '+(i+1));
+    const clean=part.replace(/^#+\s*[^\n]*\n?/,'').trim();
+    html+=`<h3>${String(i+1).padStart(2,'0')} — ${title}</h3><p>${clean}</p>`;
+  });
+  if(!parts.length) html+=`<p>${text}</p>`;
+  document.getElementById('fp-out-content').innerHTML=html;
+}
+function fpCopiar(){
+  let txt='';
+  document.querySelectorAll('#fp-out-content h3').forEach(h=>{
+    const p=h.nextElementSibling;
+    txt+='\n'+h.textContent+'\n'+'─'.repeat(60)+'\n'+(p?.textContent||'')+'\n';
+  });
+  navigator.clipboard.writeText(txt.trim()).then(()=>toast('Texto copiado para clipboard.'));
+}
+
+
+
+// ════════════════════════════════════════════════════════════════
+// FOLHA DE ROSTO
+// ════════════════════════════════════════════════════════════════
+const FR_DOT_COLORS = {execucao:'#2E7D5E', aguardar:'#D2B332', encerrado:'#7A8C8E', acompanhamento:'#32757E'};
+const FR_DOT_LABELS = {execucao:'Em execução', aguardar:'A aguardar decisão', encerrado:'Encerrado', acompanhamento:'Em acompanhamento'};
+const FR_DOT_CLS    = {execucao:'fr-sl-execucao', aguardar:'fr-sl-aguardar', encerrado:'fr-sl-encerrado', acompanhamento:'fr-sl-acompanhamento'};
+
+function frUpdateDot(proj){
+  const sel = document.getElementById('fr-p'+proj.replace('siird','si').replace('2023','23').replace('2024','24').replace('2025','25')+'-status')
+           || document.getElementById('fr-psi-status');
+  // map proj key → element ids
+  const map = {'2023':'23','2024':'24','2025':'25','siird':'si'};
+  const k = map[proj]||proj;
+  const selEl = document.getElementById('fr-p'+k+'-status');
+  const dotEl = document.getElementById('fr-dot-'+proj);
+  if(!selEl) return;
+  const v = selEl.value;
+  if(dotEl) dotEl.style.background = FR_DOT_COLORS[v]||'#AAA';
+}
+
+const FR_IDS = ['fr-entidade','fr-morada','fr-nif','fr-niss','fr-dimensao','fr-capital','fr-cae-p','fr-cae-s',
+  'fr-ct1-nome','fr-ct1-email','fr-ct1-tel','fr-ct2-nome','fr-ct2-email','fr-ct2-tel',
+  'fr-atw1-nome','fr-atw1-email','fr-atw1-tel','fr-atw2-nome','fr-atw2-email','fr-atw2-tel',
+  'fr-p23-desp','fr-p23-cred','fr-p23-status','fr-p24-desp','fr-p24-cred','fr-p24-status',
+  'fr-p25-desp','fr-p25-cred','fr-p25-status','fr-psi-inv','fr-psi-inc','fr-psi-status',
+  'fr-st-a','fr-st-b','fr-st-c','fr-st-c-num','fr-st-d','fr-st-d-num','fr-st-e','fr-st-e-num'];
+
+
+function frParseVal(id){
+  const el = document.getElementById(id);
+  if(!el) return 0;
+  const v = el.value.replace(/[^0-9,.-]/g,'').replace(',','.');
+  return parseFloat(v)||0;
+}
+function frCalcTotals(){
+  const bf = frParseVal('fr-st-a') + frParseVal('fr-st-b');
+  const inf = frParseVal('fr-st-c') + frParseVal('fr-st-d') + frParseVal('fr-st-e');
+  const fmt = v => v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  const totBf = document.getElementById('fr-tot-bf');
+  const totIf = document.getElementById('fr-tot-if');
+  if(totBf) totBf.textContent = fmt(bf);
+  if(totIf) totIf.textContent = fmt(inf);
+}
+
+// ── FORMATAÇÃO DE VALORES MONETÁRIOS ─────────────────────────────
+const FR_MONEY_IDS = ['fr-p23-desp', 'fr-p23-cred', 'fr-p24-desp', 'fr-p24-cred', 'fr-p25-desp', 'fr-p25-cred', 'fr-psi-inv', 'fr-psi-inc', 'fr-st-a', 'fr-st-b', 'fr-st-c', 'fr-st-d', 'fr-st-e'];
+
+function frFormatMoney(el){
+  let v = el.value.trim();
+  if(!v){ el.value=''; return; }
+  // Remover tudo excepto dígitos e separadores
+  v = v.replace(/[^0-9,.]/g,'');
+  // Normalizar: vírgula como decimal
+  // Se tem ponto e vírgula, assumir ponto = milhar, vírgula = decimal
+  if(v.includes('.') && v.includes(','))       v = v.replace(/\./g,'').replace(',','.');
+  else if(v.includes('.') && !v.includes(',')) {
+    // ponto pode ser milhar (1.000) ou decimal (1.5)
+    const parts = v.split('.');
+    if(parts[parts.length-1].length === 2 || parts[parts.length-1].length === 1)
+      v = v; // já é decimal
+    else
+      v = v.replace(/\./g,''); // é milhar
+  }
+  else if(v.includes(',')) v = v.replace(',','.');
+  const num = parseFloat(v);
+  if(isNaN(num)){ return; }
+  el.value = num.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+}
+
+function frAttachMoneyFormat(){
+  FR_MONEY_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('blur', ()=>{ frFormatMoney(el); frCalcTotals(); frSave(); });
+    el.addEventListener('focus', ()=>{
+      // Ao focar, remover símbolo € e formatação para edição fácil
+      let v = el.value.replace(/\s*€/,'').trim();
+      // Converter de volta para número editável (trocar . milhar, manter , decimal)
+      v = v.replace(/\./g,'').replace(',','.');
+      const num = parseFloat(v);
+      el.value = isNaN(num) ? '' : (num === Math.floor(num) ? String(num) : num.toFixed(2).replace('.',','));
+    });
+  });
+}
+function frSave(){
+  const data={};
+  FR_IDS.forEach(id=>{ const el=document.getElementById(id); if(el) data[id]=el.tagName==='SELECT'?el.value:el.value; });
+  localStorage.setItem('atw_fr_2025', JSON.stringify(data));
+}
+
+function frLoad(){
+  try{
+    const raw=localStorage.getItem('atw_fr_2025');
+    if(!raw) return;
+    const data=JSON.parse(raw);
+    FR_IDS.forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el||data[id]===undefined) return;
+      el.value=data[id];
+    });
+    ['2023','2024','2025','siird'].forEach(p=>frUpdateDot(p));
+  frCalcTotals();
+  }catch(e){}
+}
+
+function frGuardar(){ frSave(); toast('Folha de Rosto guardada.'); }
+
+// ══ NAV SCROLL ═══════════════════════════════════════════════════
+function scrollNav(dir){
+  const nav = document.getElementById('header-nav');
+  if(nav) nav.scrollBy({left: dir * 160, behavior: 'smooth'});
+  setTimeout(updateScrollArrows, 200);
+}
+function updateScrollArrows(){
+  const nav = document.getElementById('header-nav');
+  if(!nav) return;
+  const multiProj = fpProjects.length > 1;
+  const atStart = nav.scrollLeft <= 4;
+  const atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+  document.getElementById('scroll-left').classList.toggle('visible', multiProj && !atStart);
+  document.getElementById('scroll-right').classList.toggle('visible', multiProj && !atEnd);
+}
+// ══ INIT ═════════════════════════════════════════════════════════
+function guardarAtivo(){
+  const active=document.querySelector('.page.active').id;
+  if(active==='page-checklist') clGuardar();
+  else if(active==='page-rosto') frGuardar();
+  else fpGuardar();
+}
+document.getElementById('header-nav')?.addEventListener('scroll', updateScrollArrows);
+frLoad();
+frAttachMoneyFormat();
+clCarregar();
+clRender();
+fpCarregar();
+syncEmpresa();
+fpRenderTabs();
+updateScrollArrows();
+checkSetup();
+document.getElementById('btn-guardar').onclick=frGuardar;
+</script>
+</body>
+</html>
